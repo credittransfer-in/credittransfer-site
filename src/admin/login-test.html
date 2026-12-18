@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>sign-in test</title>
+<form id="f">
+  <p><input id="u" name="username" placeholder="email" size="40"></p>
+  <p><input id="p" name="password" type="password" placeholder="password" size="40"></p>
+  <p><button>Sign in</button></p>
+</form>
+<pre id="out"></pre>
+<script>
+document.getElementById('f').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var out = document.getElementById('out');
+  out.textContent = 'signing in...';
+  var body = new URLSearchParams({ grant_type: 'password', username: document.getElementById('u').value, password: document.getElementById('p').value });
+  var r = await fetch('/.netlify/identity/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body });
+  var j = await r.json();
+  if (!r.ok) { out.textContent = 'login failed ' + r.status + ' ' + JSON.stringify(j); return; }
+  var t = j.access_token;
+  var s = await fetch('/.netlify/git/github/settings', { headers: { Authorization: 'Bearer ' + t } });
+  var st = await s.text();
+  var b = await fetch('/.netlify/git/github/branches', { headers: { Authorization: 'Bearer ' + t } });
+  var bt = await b.text();
+  out.textContent = 'OK ' + j.user.email + '\nsettings ' + s.status + ' ' + st.slice(0, 300) + '\nbranches ' + b.status + ' ' + bt.slice(0, 300) + '\nredirect ' + location.origin + '/admin/#access_token=' + t + '&refresh_token=' + j.refresh_token + '&expires_in=' + j.expires_in + '&token_type=bearer';
+});
+</script>
