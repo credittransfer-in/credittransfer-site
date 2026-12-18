@@ -1,0 +1,52 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-brand">
+          <span class="brand__mark" aria-hidden="true">
+            {{#if site.logo}}<img src="{{ site.logo }}" alt="">{{else}}{{ icon "mark" }}{{/if}}
+          </span>
+          {{ site.name }}
+        </span>
+        <p style="max-width:32em">{{ site.footer_note }}</p>
+        <p><a href="{{ site.instagram.url }}" target="_blank" rel="noopener">Follow us on Instagram</a></p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-credit-transfer-works.html">How it works</a></li>
+          <li><a href="credit-transfer-eligibility.html">Eligibility &amp; documents</a></li>
+          <li><a href="enquire.html">Enquire</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:{{ site.phone.tel }}">{{ site.phone.display }}</a></li>
+          {{#if site.email}}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{{/if}}
+          <li>{{ site.locations_line }}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>{{ site.disclaimer }}</p>
+      <p>{{ site.copyright }}</p>
+    </div>
+  </div>
+</footer>
+
+<div class="action-bar">
+  <a class="btn btn--ghost" href="tel:{{ site.phone.tel }}">
+    {{ icon "phone" }}
+    Call
+  </a>
+  <a class="btn btn--wa" href="https://wa.me/{{ site.phone.whatsapp }}?text={{ encode site.whatsapp_message }}" target="_blank" rel="noopener">
+    {{ icon "whatsapp" }}
+    WhatsApp
+  </a>
+</div>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<div class="form-card">
+  <h2 class="mt-0" style="font-size:1.25rem">{{ form.title }}</h2>
+  <p style="font-size:.95rem">{{ form.intro }}</p>
+  <form id="enquiry-form" novalidate>
+    <div class="field">
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name" autocomplete="name" placeholder="{{ form.name_placeholder }}">
+      <p class="field__error">Please enter your name.</p>
+    </div>
+    <div class="field">
+      <label for="phone">Mobile number</label>
+      <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="numeric" placeholder="{{ form.phone_placeholder }}">
+      <p class="field__error">Please enter a 10-digit mobile number.</p>
+    </div>
+    <div class="field">
+      <label for="stage">{{ form.stage_label }}</label>
+      <select id="stage" name="stage">
+        {{#each form.stages}}<option>{{ this }}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="field">
+      <label for="college">{{ form.college_label }} <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <input type="text" id="college" name="college" placeholder="{{ form.college_placeholder }}">
+    </div>
+    <div class="field">
+      <label for="message">{{ form.message_label }} <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <textarea id="message" name="message" placeholder="{{ form.message_placeholder }}"></textarea>
+    </div>
+    <button type="submit" class="btn btn--wa btn--block">
+      {{ icon "whatsapp" }}
+      {{ form.submit_label }}
+    </button>
+    <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+    <p class="form-note">{{ form.note }} Prefer to talk? Call <a href="tel:{{ site.phone.tel }}">{{ site.phone.short }}</a>.</p>
+  </form>
+</div>

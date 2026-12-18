@@ -1,0 +1,82 @@
+{{> head }}
+
+{{> header }}
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow">{{ content.hero.eyebrow }}</p>
+      <h1>{{ content.hero.title }}</h1>
+      <p class="hero__lead">{{ content.hero.lead }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact-grid">
+
+      <div>
+        <ul class="contact-list">
+          <li>
+            {{ icon "phoneThin" }}
+            <div>
+              <span class="label">{{ content.rows.phone_label }}</span>
+              <a href="tel:{{ site.phone.tel }}">{{ site.phone.display }}</a>
+            </div>
+          </li>
+          <li>
+            {{ icon "whatsapp" }}
+            <div>
+              <span class="label">{{ content.rows.whatsapp_label }}</span>
+              <a href="https://wa.me/{{ site.phone.whatsapp }}?text={{ encode site.whatsapp_message }}" target="_blank" rel="noopener">{{ content.rows.whatsapp_text }}</a>
+            </div>
+          </li>
+          {{#if site.email}}<li>
+            {{ icon "mail" }}
+            <div>
+              <span class="label">{{ content.rows.email_label }}</span>
+              <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+              <span style="display:block;font-size:.84rem;color:var(--muted)">{{ content.rows.email_hint }}</span>
+            </div>
+          </li>{{/if}}
+          <li>
+            {{ icon "pin" }}
+            <div>
+              <span class="label">{{ content.rows.offices_label }}</span>
+              {{ content.rows.offices_text }}
+            </div>
+          </li>
+        </ul>
+
+        {{#each site.offices}}<div class="office">
+          <h3>{{ this.name }}</h3>
+          <p>{{{ this.address }}}</p>
+        </div>
+        {{/each}}
+        <div class="office">
+          <h3>{{ content.instagram.heading }}</h3>
+          <p><a href="{{ site.instagram.url }}" target="_blank" rel="noopener">{{ site.instagram.handle }}</a></p>
+        </div>
+      </div>
+
+      {{> form }}
+
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap wrap--narrow">
+      <div class="section__head">
+        <h2>{{ content.ready.heading }}</h2>
+      </div>
+      <ul class="checklist">
+        {{#each content.ready.items}}<li>{{ this }}</li>
+        {{/each}}
+      </ul>
+      <p class="mt-24">{{ content.ready.outro }}</p>
+    </div>
+  </section>
+
+</main>
+
+{{> foot }}

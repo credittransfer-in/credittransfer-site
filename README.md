@@ -1,104 +1,124 @@
 # credittransfer.in
 
-A four-page static site for Edumentora's B.Tech credit transfer promotion.
+A four-page static site for Edumentora's B.Tech credit transfer promotion, with a content admin at `/admin` so the owner can edit every block himself.
 
-No build step, no framework, no external requests at runtime. Upload the folder and it runs.
+The site is generated: content lives in JSON, templates in HTML, and a small Node script builds the pages. No dependencies, no framework, no network at build time.
 
 ```
-credittransfer.in/
-  index.html          home, with the enquiry form in the closing band
-  process.html        how the transfer runs, step by step
-  eligibility.html    who can apply, what documents are needed
-  contact.html        phone, WhatsApp, email, offices, enquiry form
-  assets/styles.css   all styling
-  assets/app.js       enquiry form (composes a WhatsApp message)
-  assets/favicon.svg
-  assets/manrope-latin.woff2   self-hosted typeface (SIL OFL)
-  robots.txt
+content/                 the words and numbers, edited through /admin
+  site.json              phone, WhatsApp, email, offices, footer, disclaimer
+  home.json              home page
+  process.json           how it works
+  eligibility.json       eligibility and documents
+  contact.json           enquire page
+src/
+  build.js               the build (plain Node, no packages)
+  templates/             page templates and shared partials
+  assets/                styles.css, app.js, favicon, font, uploads/
+  admin/                 Decap CMS: index.html and config.yml
+public/                  build output, this is what gets deployed
+netlify.toml             build command and publish directory
 ```
 
-## What is on the site
+## Build
 
-- Phone and WhatsApp everywhere: +91 97445 87777 (the admissions number published on edumentora.com, shown there as 974458 7777).
-- Email: info@credittransfer.in. **The mailbox does not exist yet, so mail sent to it will bounce until it is created.** Phone and WhatsApp are the primary routes on every page; the email sits under them on the contact page and in the footer.
-- Offices: Calicut and Kochi, addresses as published on edumentora.com/contact.
-- Instagram link: https://www.instagram.com/universitycredittransfer.in
+```
+node src/build.js
+```
 
-No fees, no guarantees, no year counts or award numbers, and no partner university names. Every page carries the line that the receiving university decides credit acceptance.
+Writes `public/`. Open `public/index.html` to look at it, or serve the folder:
 
-## Live Instagram feed
+```
+cd public && python3 -m http.server 8000
+```
 
-The home page has a marked slot for it: `<div id="ig-feed">` in `index.html`, with a comment block above it. Nothing is connected yet, so the section shows a follow card instead of an empty grid. The grid stays hidden until something renders posts inside it, which means a slow, blocked or broken feed never leaves a blank block on the page.
+Node 18 or newer. Nothing to install.
 
-### Route 1, Instagram's own embed (free, no account needed, but not automatic)
+## Editing content
 
-Instagram's Embed button gives you HTML for one post at a time: photo, video, Reel or Guide. There is no official embed that shows a profile's latest posts. Using this route means pasting the code for each new post and removing old ones by hand, which is exactly the manual updating this section is meant to avoid. Fine as a stopgap for two or three showcase posts, not as a live feed.
+Everything on the site comes from `content/*.json`. Those files are edited through the admin at `/admin` once the site is on Netlify (see below). Each page has its own form: headline, intro, cards, process steps, eligibility items, documents, questions, the enquiry form, and the contact details in Site settings.
 
-### Route 2, a third-party feed widget (recommended)
+Phone and WhatsApp are stored once, in `content/site.json`, and flow into the header button, the sticky bar on phones, every WhatsApp link, the footer, the contact page and the form's small print. Change the number there and the whole site follows.
 
-One snippet in `#ig-feed`, connected once to the Instagram account, and new posts appear on their own.
+The logo is a field in Site settings. Leave it empty and the built-in blue mark is used; upload a square image and it replaces the mark in the header and footer.
 
-Setup, once:
+## Pages, search and sharing
 
-1. Switch @universitycredittransfer.in to a **Business or Creator** account in the Instagram app (Settings, Account type). Free, takes a minute. Widgets can no longer read personal accounts: Meta closed the old Basic Display API on 4 December 2024, and only professional accounts work with the current Instagram API.
-2. Create an account with the widget service and connect Instagram through Meta's login. The service gets read-only access to the account's posts.
-3. Copy the embed snippet and paste it inside `<div id="ig-feed">`. That is the only change to the site.
-4. Set the post count to 6 and pick a square grid so it lines up with the layout here.
+The build writes four pages plus two search files:
 
-Cost, checked 19 December 2026:
+```
+index.html                       home
+how-credit-transfer-works.html   the process, step by step
+credit-transfer-eligibility.html eligibility and documents
+enquire.html                     the enquiry page
+robots.txt                       allows everything except /admin/
+sitemap.xml                      all four pages, lastmod set on each build
+```
 
-- **Behold** (behold.so): free plan, 1,200 page views a month, one feed, 6 posts, refreshes once a day, small "Behold" logo on hover. Starter is $10/month for 15,000 views, hourly refresh, 50 posts and no logo.
-- **Elfsight**: free plan is 200 views a month with branding, which a real site will exhaust quickly. Paid plans go up from there.
-- **EmbedSocial**: free widget for one account, branded, with its own view limits.
+Each page's `<title>`, meta description and Open Graph text are separate fields in its admin form (`meta` in the JSON). Keep the title under about 60 characters and the description under about 155 so search results and WhatsApp previews show them whole.
 
-For a new site, Behold's free plan is the one to try first. If traffic outgrows 1,200 page views a month, the $10 plan is the next step. Nothing needs to be paid to launch.
+Structured data is generated from `content/site.json` and the home page questions, so it stays correct when the offices, phone or FAQ change: Organization, one LocalBusiness per office, WebSite, FAQPage on the home page, and a breadcrumb list on the inner pages. The share image and favicon are files in `src/assets/`; replace them there if the logo changes.
 
-If the feed breaks (API change, plan lapsed, view limit hit, account disconnected), the grid empties, the follow card comes back, and the rest of the page is untouched. That is the point of the hidden-until-filled slot.
+## Deploy on Netlify (free plan)
 
-## Going live on the GoDaddy domain
+1. Put this folder in a GitHub repository (private is fine). Free account at github.com if there isn't one.
+2. netlify.com, Add new site, Import an existing project, pick that repository. Netlify reads `netlify.toml`, so the build command (`node src/build.js`) and publish directory (`public`) are already set. Deploy.
+3. In the Netlify project: **Identity**, Enable Identity. Then under Identity settings, Registration set to **Invite only**.
+4. **Identity, Services, Git Gateway**: Enable Git Gateway. This is what lets the admin commit to the repository without the owner having a GitHub account.
+5. Identity, Invite users: invite the owner's email. He gets an email, sets a password, and can then log in at `https://credittransfer.in/admin`.
+6. Domain management: Add a domain, `credittransfer.in`. Then at GoDaddy either change the nameservers to Netlify's, or add the DNS records Netlify shows (an `A` record on `@` and a `CNAME` on `www`). HTTPS is issued automatically.
+7. Visit `/admin`, log in, change something, publish. The commit rebuilds the site, usually in under a minute.
 
-The files are plain HTML, so any web host works. Two routes:
+### Password reset
 
-**A. GoDaddy Web Hosting (cPanel)**, the simplest if hosting is already bought there.
+On `/admin`, the login panel has a "Forgot password" link. It asks for the email and sends a recovery link from Netlify Identity, so resetting the password never needs the repository or a developer. A Netlify project owner can also send a recovery email from Identity, Users in the dashboard.
 
-1. GoDaddy dashboard, My Products, find the hosting plan, open **cPanel**.
-2. Open **File Manager**, go into `public_html`.
-3. Delete the placeholder `index.html` GoDaddy puts there.
-4. Upload the contents of this folder (all four `.html` files plus the `assets` folder) into `public_html`. Zip the folder locally, upload the zip, then use **Extract**.
-5. Visit credittransfer.in. It should load immediately.
-6. In cPanel, run **SSL/TLS Status** and make sure AutoSSL is active so the site serves over https. Then in File Manager add this to a new `.htaccess` in `public_html` to force https:
-   ```
-   RewriteEngine On
-   RewriteCond %{HTTPS} off
-   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-   ```
-7. In GoDaddy, My Products, Domains, DNS: `A` record on `@` pointing to the hosting IP, `CNAME` on `www` pointing to `@`.
+### Free plan limits, checked 19 December 2026
 
-**B. A static host** (Cloudflare Pages, Netlify or Vercel, all free at this size), keeping the domain at GoDaddy.
+Netlify's free plan is credit-based: **300 credits a month**, hard-capped so it cannot turn into a bill. What uses credits:
 
-1. Upload this folder to the host as a static site. No build command, publish directory is the folder itself.
-2. In the host's domain settings, add `credittransfer.in` and `www.credittransfer.in`.
-3. In GoDaddy DNS, either change the nameservers to the ones the host gives you, or add the `CNAME`/`A` records the host shows.
-4. HTTPS is issued automatically.
+| Action | Cost |
+| --- | --- |
+| Production deploy (every save in the admin is one) | 15 credits |
+| Bandwidth | 10 credits per GB |
+| Page and asset requests | 3 credits per 10,000 |
+| Preview deploys | free |
 
-Either way, nothing needs to be installed on the visitor's side, and the pages weigh about 20 KB each before images.
+So the free plan covers roughly 20 publishes a month with light traffic. Editing a lot in one sitting costs one deploy per save, so it is worth batching edits and publishing once. Past that, Personal is $9 a month. Netlify Identity, which is the admin login, is included on all plans at no extra cost.
+
+Sources: netlify.com/pricing, docs.netlify.com (credit-based plans, Identity plans and pricing).
+
+## Other hosts
+
+The built `public/` folder is plain HTML, so it can go anywhere. What changes:
+
+- **GoDaddy hosting (cPanel):** upload `public/` into `public_html`. The site works, but there is no admin: edits mean editing the HTML, or rebuilding and uploading again. No Git, no build.
+- **Cloudflare Pages:** works as a static host and will run `node src/build.js`, but Netlify Identity does not exist there, so `/admin` would need a different login: a GitHub account (Decap's GitHub backend, or Pages CMS) or Sveltia CMS Additions on Cloudflare Workers. More moving parts, and none of it is set up.
+
+If the admin matters, Netlify is the shortest path: it is the only one of these where the owner gets an email and password login with an emailed password reset and no GitHub account.
 
 ## The enquiry form
 
-There is no server behind it. On submit, `assets/app.js` validates the name and mobile number, then opens WhatsApp on the visitor's own phone with the details typed into the message box. The visitor presses send. Nothing is stored by the site, and the enquiry arrives on the 97445 87777 WhatsApp like any other message.
+No server behind it. On submit, `src/assets/app.js` checks the name and mobile number, then opens WhatsApp on the visitor's own phone with the details written into the message. The visitor presses send, and it lands on the 97445 87777 WhatsApp like any other message. Nothing is stored by the site.
 
-If you would rather receive enquiries by email, or want them logged somewhere, sign up for a form service (Formspree, Web3Forms, Google Forms) and replace the `window.open(...)` line at the end of `assets/app.js` with a `fetch` to that endpoint. Everything else can stay.
+The form appears twice, on the home page and the enquire page, and both are generated from the same `form` block in their JSON. The behaviour lives once, in `app.js`.
+
+## Live Instagram feed
+
+The home page has a marked slot for it: `<div id="ig-feed">` in `src/templates/home.html`, with a comment above it. Nothing is connected yet, so the section shows a follow card instead of an empty grid. The grid stays hidden until something renders posts inside it, so a slow, blocked or broken feed never leaves a blank block on the page.
+
+Instagram's own embed only gives you HTML for one post at a time, and there is no official embed for a profile's latest posts. A third-party widget is the route that stays current by itself. Behold's free plan (1,200 page views a month, six posts, daily refresh, small logo) is the one to start with; Elfsight's free plan is 200 views a month. Either needs the Instagram account switched to Business or Creator, because Meta closed the old Basic Display API on 4 December 2024.
 
 ## Before it goes live, confirm these
 
-1. **Partner universities.** edumentora.com names Glocal University, Radha Govind University, IEC University and Arni University. The site leaves them out until each one is confirmed as a current partner. Once confirmed, they can be added to the home page and the eligibility page.
-2. **"UGC-recognised" / "AICTE-approved".** The site says "recognised" without naming the bodies. If every partner university is UGC-recognised, the phrase can go in. It is a claim about the universities, so it needs to be true of each one.
-3. **The 50% rule.** The edumentora.com home page FAQ says the B.Tech programme requires at least 50% of coursework completed. The B.Tech page says no single minimum applies and eligibility depends on the university. The site states neither, since the two disagree. If a percentage does apply, it should be added to the eligibility page.
-4. **Online exams.** One block on edumentora.com says some universities may allow online exams; the note directly below it says failed subjects must be written offline at the university. The site uses the offline version. Worth fixing on the old site too.
-5. **Numbers.** "800+ successful transfers", "16+ years", "163 awards", "5,000+ graduates" and "India's best credit transfer institute" are all left out. They are worth adding once each is documented, because they are the kind of claim a parent will check.
-6. **The mailbox.** `info@credittransfer.in` is on the site and does not exist yet. Create it before launch (a Zoho free plan on the domain, or a GoDaddy mailbox, or forwarding to an address he already reads), otherwise email enquiries bounce. Phone and WhatsApp carry the site meanwhile.
+1. **Partner universities.** edumentora.com names Glocal University, Radha Govind University, IEC University and Arni University. The site leaves them out until each one is confirmed as a current partner.
+2. **"UGC-recognised" / "AICTE-approved".** The site says "recognised" without naming the bodies. If every partner university is UGC-recognised, the phrase can go in.
+3. **The 50% rule.** The edumentora.com home page FAQ says the B.Tech programme requires at least 50% of coursework completed. The B.Tech page says no single minimum applies. The site states neither.
+4. **Online exams.** One block on edumentora.com says some universities may allow online exams; the note under it says failed subjects must be written offline. The site uses the offline version.
+5. **Numbers.** "800+ successful transfers", "16+ years", "163 awards", "5,000+ graduates" and "India's best credit transfer institute" are all left out until each is documented.
+6. **The mailbox.** `info@credittransfer.in` is on the site and does not exist yet. Create it before launch (a Zoho free plan on the domain, a GoDaddy mailbox, or forwarding to an address he already reads), otherwise email enquiries bounce. Phone and WhatsApp carry the site meanwhile. To hide the address instead, clear the email field in Site settings; the row and the footer link disappear on their own.
 7. **Office hours.** Not published anywhere yet, so not on the site.
 
-## Editing
+## How the build works, in one paragraph
 
-Text lives directly in the `.html` files. Colours and spacing are at the top of `assets/styles.css` in `:root`. The phone number appears as `tel:+919744587777` and `wa.me/919744587777` links, and as text in the footer and contact page; change all of them together.
+`src/build.js` reads `content/*.json` and the templates in `src/templates`, fills them in, and writes `public/*.html`. The template syntax is deliberately small: `{{ value }}` inserts a value, `{{{ value }}}` inserts it raw (for text that already contains markup), `{{#each list}}...{{/each}}` loops, `{{#if value}}...{{else}}...{{/if}}` branches, `{{> partial }}` includes a partial, and `{{ icon "name" }}` drops in one of the inline SVG icons. If a template asks for a value that is missing, the build fails with the name of the field, so a typo cannot ship silently.

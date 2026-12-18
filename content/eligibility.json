@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "title": "B.Tech Credit Transfer Eligibility and Documents | credittransfer.in",
+    "description": "Who can apply for B.Tech credit transfer, including diploma holders and students who stopped a degree, how universities decide which papers count, and the documents to keep ready.",
+    "og_title": "Credit Transfer Eligibility and Documents",
+    "og_description": "Who can apply, how universities decide which papers count, and the documents to keep ready.",
+    "og_type": "article"
+  },
+  "hero": {
+    "eyebrow": "Eligibility & documents",
+    "title": "Who can apply, and what you need to keep ready",
+    "lead": "Eligibility is not one number. It is a reading of your record against one particular university's rules, which is why we ask for your mark sheets before answering."
+  },
+  "who": {
+    "heading": "Who can usually apply",
+    "cards": [
+      {
+        "title": "Students who stopped a programme",
+        "text": "Undergraduate, postgraduate or diploma programmes that were discontinued partway, whether the reason was academic, personal or financial."
+      },
+      {
+        "title": "Students carrying backlogs",
+        "text": "You have completed the semesters but still owe subjects. Backlogs can often be carried into the new university and cleared there, subject to its rules."
+      },
+      {
+        "title": "Students who want to change institution",
+        "text": "Moving to another university or college without losing the credits you have already earned, including after a relocation."
+      },
+      {
+        "title": "Students from a college with approval problems",
+        "text": "Programme closed, affiliation withdrawn or recognition in doubt. Your completed subjects may still be usable elsewhere."
+      }
+    ],
+    "note_title": "B.Tech branches.",
+    "note": "Students come to us most often from Civil, Mechanical, Computer Science, Electrical, Electronics, Information Technology, Automobile and Chemical engineering. If your branch is different, ask. Whether it can be placed depends on the university, not on the branch name."
+  },
+  "criteria": {
+    "heading": "What the receiving university looks at",
+    "intro": "These are the five things that decide your case. Four of them you can check today.",
+    "cards": [
+      {
+        "title": "Recognition of your institution",
+        "text": "Your earlier college or university has to be recognised. This is the first thing we verify, because nothing else matters if it fails."
+      },
+      {
+        "title": "Subjects completed",
+        "text": "Which papers you passed, with marks, and whether they cover the ground the new programme expects at that stage."
+      },
+      {
+        "title": "Availability of records",
+        "text": "Complete mark sheets and transcripts. A missing semester result holds up the whole evaluation."
+      },
+      {
+        "title": "Credit compatibility",
+        "text": "How closely your syllabus matches the receiving university's. This is what credit mapping measures, subject by subject."
+      }
+    ],
+    "outro": "The fifth is the university's own regulations on transfers, minimum credits, backlog limits and which semester a transfer student may enter. Those rules change between universities and sometimes between years, so we confirm them for the specific university before you apply."
+  },
+  "documents": {
+    "heading": "Documents to keep ready",
+    "items": [
+      "Mark sheets or transcripts for every semester you completed",
+      "Copies of the syllabus for the subjects you passed, if your college provides them",
+      "ID proof: Aadhaar, passport or any government photo ID",
+      "Migration or transfer certificate, if one was issued to you",
+      "Proof of the subjects completed, such as a consolidated grade sheet",
+      "Any backlog or supplementary exam records, if you have them"
+    ],
+    "note_title": "Missing something?",
+    "note": "Send what you have. Most gaps can be closed with an application to your old college or university, and it is better to start that early than to wait until you have everything."
+  },
+  "limits": {
+    "heading": "When it may not work",
+    "intro": "Being straight about this saves everyone time.",
+    "items": [
+      "Your previous institution was not recognised, and no equivalent record can be produced.",
+      "Too few subjects were completed for the university to place you in any semester beyond the first year.",
+      "Your syllabus differs so much from the receiving programme that almost nothing maps.",
+      "The university's current rules do not allow transfers into your branch or semester this year."
+    ],
+    "outro": "If any of these apply, we say so on the first call. A no from us costs you nothing; an admission that falls apart later costs you a year."
+  },
+  "cta": {
+    "heading": "Find out where you stand",
+    "text": "Send your mark sheets and your branch. You will get a plain answer on what can transfer and which semester you can join.",
+    "whatsapp_button": "WhatsApp us",
+    "call_button": "Call 97445 87777"
+  }
+}

@@ -1,0 +1,15 @@
+# Netlify build settings for credittransfer.in
+# The site is generated from content/*.json and src/templates by src/build.js.
+
+[build]
+  command = "node src/build.js"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# /admin is the content manager. Keep it out of search results.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

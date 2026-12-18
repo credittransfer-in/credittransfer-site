@@ -122,6 +122,14 @@ li { margin-bottom: .45em; }
 
 .brand__mark svg { width: 18px; height: 18px; display: block; }
 
+.brand__mark img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
 .nav {
   display: none;
   gap: 22px;

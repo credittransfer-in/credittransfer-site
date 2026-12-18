@@ -1,0 +1,30 @@
+{
+  "name": "credittransfer.in",
+  "logo": "assets/logo.png",
+  "phone": {
+    "display": "+91 97445 87777",
+    "short": "97445 87777",
+    "tel": "+919744587777",
+    "whatsapp": "919744587777"
+  },
+  "email": "info@credittransfer.in",
+  "whatsapp_message": "Hi, I want to know about B.Tech credit transfer.",
+  "instagram": {
+    "handle": "@universitycredittransfer.in",
+    "url": "https://www.instagram.com/universitycredittransfer.in"
+  },
+  "offices": [
+    {
+      "name": "Calicut",
+      "address": "1st Floor, Pearl Bay Arcade,<br>YMCA Cross Road, Kozhikode,<br>Kerala 673001"
+    },
+    {
+      "name": "Kochi",
+      "address": "6th Floor, National Pearl Star Building,<br>Near Changampuzha Park Metro Station, Edappally,<br>Kochi, Ernakulam, Kerala 682024"
+    }
+  ],
+  "locations_line": "Calicut & Kochi, Kerala",
+  "footer_note": "Academic credit transfer guidance for B.Tech, degree and diploma students in Kerala. An initiative of Edumentora, Calicut and Kochi.",
+  "disclaimer": "Edumentora provides guidance and application support. Credit acceptance, admission, examination and degree decisions rest entirely with the receiving university. Nothing on this site is a guarantee of admission, credit approval or a particular outcome.",
+  "copyright": "© 2026 credittransfer.in"
+}

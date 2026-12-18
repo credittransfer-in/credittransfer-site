@@ -1,0 +1,168 @@
+{{> head }}
+
+{{> header }}
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div>
+        <p class="eyebrow">{{ content.hero.eyebrow }}</p>
+        <h1>{{ content.hero.title }} <em>{{ content.hero.title_highlight }}</em></h1>
+        <p class="hero__lead">{{ content.hero.lead }}</p>
+        <div class="btn-row">
+          <a class="btn btn--wa" href="https://wa.me/{{ site.phone.whatsapp }}?text={{ encode site.whatsapp_message }}" target="_blank" rel="noopener">
+            {{ icon "whatsapp" }}
+            {{ content.hero.primary_button }}
+          </a>
+          <a class="btn btn--ghost" href="#enquiry">{{ content.hero.secondary_button }}</a>
+        </div>
+        <p class="hero__note">{{ content.hero.note }}</p>
+      </div>
+
+      <aside class="hero-card" aria-label="{{ content.hero.steps_title }}">
+        <h2>{{ content.hero.steps_title }}</h2>
+        <ol class="mini-steps">
+          {{#each content.hero.steps}}<li>{{ this }}</li>
+          {{/each}}
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="What you get">
+    <div class="wrap">
+      <ul>
+        {{#each content.trust}}<li>
+          {{ icon this.icon }}
+          {{ this.text }}
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <h2>{{ content.what.heading }}</h2>
+        <p>{{ content.what.intro }}</p>
+      </div>
+      <div class="grid grid--2">
+        {{#each content.what.cards}}<div class="card">
+          <h3>{{ this.title }}</h3>
+          <p>{{ this.text }}</p>
+        </div>
+        {{/each}}
+      </div>
+      <div class="callout mt-24">
+        <strong>{{ content.what.note_title }}</strong> {{{ content.what.note }}}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <h2>{{ content.who.heading }}</h2>
+        <p>{{ content.who.intro }}</p>
+      </div>
+      <div class="grid grid--3">
+        {{#each content.who.cards}}<div class="card">
+          <div class="card__icon" aria-hidden="true">{{ icon this.icon }}</div>
+          <h3>{{ this.title }}</h3>
+          <p>{{ this.text }}</p>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <h2>{{ content.offer.heading }}</h2>
+        <p>{{ content.offer.intro }}</p>
+      </div>
+      <div class="grid grid--2">
+        {{#each content.offer.cards}}<div class="card">
+          <h3>{{ this.title }}</h3>
+          <p>{{ this.text }}</p>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <h2>{{ content.faq.heading }}</h2>
+      </div>
+      <div class="faq">
+        {{#each content.faq.items}}<details{{#if this.open}} open{{/if}}>
+          <summary>{{ this.question }}</summary>
+          <div>
+            {{{ this.answer }}}
+          </div>
+        </details>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+
+  <section class="section ig-section" id="instagram">
+    <div class="wrap">
+      <div class="section__head">
+        <h2>{{ content.instagram.heading }}</h2>
+        <p>{{ content.instagram.intro }} <a href="{{ site.instagram.url }}" target="_blank" rel="noopener">{{ site.instagram.handle }}</a>.</p>
+      </div>
+
+      <!-- ==================================================================
+           INSTAGRAM FEED SLOT
+           Paste a feed widget's embed code inside <div id="ig-feed">.
+           The grid stays hidden until the widget puts posts inside it, so an
+           empty or broken feed never leaves a blank block on the page.
+           README.md, section "Live Instagram feed", explains the two routes.
+           ================================================================== -->
+      <div id="ig-feed" class="ig-grid" hidden></div>
+
+      <div class="ig-fallback" id="ig-fallback">
+        <div class="ig-fallback__text">
+          <span class="ig-fallback__icon" aria-hidden="true">
+            {{ icon "instagram" }}
+          </span>
+          <div>
+            <strong>{{ site.instagram.handle }}</strong>
+            <span>{{ content.instagram.follow_text }}</span>
+          </div>
+        </div>
+        <a class="btn btn--ghost" href="{{ site.instagram.url }}" target="_blank" rel="noopener">{{ content.instagram.button }}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta cta--form" id="enquiry">
+    <div class="wrap">
+      <div class="cta__grid">
+        <div>
+          <h2>{{ content.enquiry.heading }}</h2>
+          <p>{{ content.enquiry.intro }}</p>
+          <div class="btn-row">
+            <a class="btn btn--onDark" href="https://wa.me/{{ site.phone.whatsapp }}?text={{ encode site.whatsapp_message }}" target="_blank" rel="noopener">{{ content.enquiry.whatsapp_button }}</a>
+            <a class="btn btn--onDark" href="tel:{{ site.phone.tel }}">{{ content.enquiry.call_button }}</a>
+          </div>
+          <p class="cta__meta">{{ content.enquiry.note }}</p>
+          <ul class="checklist checklist--onDark">
+            {{#each content.enquiry.ready}}<li>{{ this }}</li>
+            {{/each}}
+          </ul>
+        </div>
+        {{> form }}
+      </div>
+    </div>
+  </section>
+
+</main>
+
+{{> foot }}

@@ -1,0 +1,70 @@
+{{> head }}
+
+{{> header }}
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow">{{ content.hero.eyebrow }}</p>
+      <h1>{{ content.hero.title }}</h1>
+      <p class="hero__lead">{{ content.hero.lead }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <ol class="steps">
+        {{#each content.steps}}<li>
+          <span class="step__tag">{{ this.tag }}</span>
+          <h3>{{ this.title }}</h3>
+          <p>{{ this.text }}</p>
+        </li>
+        {{/each}}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap wrap--narrow">
+      <div class="section__head">
+        <h2>{{ content.timeline.heading }}</h2>
+        <p>{{ content.timeline.intro }}</p>
+      </div>
+      <p>{{ content.timeline.body }}</p>
+      <div class="callout mt-24">
+        <strong>{{ content.timeline.note_title }}</strong> {{{ content.timeline.note }}}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <div class="section__head">
+        <h2>{{ content.risks.heading }}</h2>
+        <p>{{ content.risks.intro }}</p>
+      </div>
+      <div class="grid grid--2">
+        {{#each content.risks.cards}}<div class="card">
+          <h3>{{ this.title }}</h3>
+          <p>{{ this.text }}</p>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>{{ content.cta.heading }}</h2>
+      <p>{{ content.cta.text }}</p>
+      <div class="btn-row">
+        <a class="btn btn--onDark" href="https://wa.me/{{ site.phone.whatsapp }}?text={{ encode site.whatsapp_message }}" target="_blank" rel="noopener">{{ content.cta.whatsapp_button }}</a>
+        <a class="btn btn--onDark" href="tel:{{ site.phone.tel }}">{{ content.cta.call_button }}</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+{{> foot }}

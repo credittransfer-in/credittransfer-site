@@ -1,0 +1,20 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand__mark" aria-hidden="true">
+        {{#if site.logo}}<img src="{{ site.logo }}" alt="{{ site.name }} logo" width="32" height="32">{{else}}{{ icon "mark" }}{{/if}}
+      </span>
+      {{ site.name }}
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"{{#if page.isHome}} aria-current="page"{{/if}}>Home</a>
+      <a href="how-credit-transfer-works.html"{{#if page.isProcess}} aria-current="page"{{/if}}>How it works</a>
+      <a href="credit-transfer-eligibility.html"{{#if page.isEligibility}} aria-current="page"{{/if}}>Eligibility &amp; documents</a>
+      <a href="enquire.html"{{#if page.isContact}} aria-current="page"{{/if}}>Enquire</a>
+    </nav>
+    <a class="header-call" href="tel:{{ site.phone.tel }}">
+      {{ icon "phone" }}
+      {{ site.phone.short }}
+    </a>
+  </div>
+</header>

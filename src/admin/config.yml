@@ -1,0 +1,385 @@
+# credittransfer.in content manager (Decap CMS)
+#
+# Every field here maps to a key in content/*.json. Saving a change commits it
+# to the repository, the host rebuilds the site, and the page updates.
+#
+# Login is email + password through Netlify Identity, with a "forgot password"
+# link that emails a recovery link. See README.md, "The admin".
+
+backend:
+  name: git-gateway
+  branch: main
+
+# Uploaded images land in the repository here and are served from /assets/uploads.
+media_folder: "src/assets/uploads"
+public_folder: "assets/uploads"
+
+site_url: https://credittransfer.in
+display_url: https://credittransfer.in
+
+collections:
+  # ---------------------------------------------------------------- settings
+  - name: settings
+    label: Site settings
+    label_singular: Setting
+    description: Phone, WhatsApp, email, offices and the footer line. These apply to every page.
+    files:
+      - name: site
+        label: Phone, WhatsApp, email and offices
+        file: content/site.json
+        fields:
+          - { name: name, label: Site name, widget: string }
+          - { name: logo, label: Logo (leave empty to use the built-in mark), widget: image, required: false, hint: "Square image, at least 96x96. The current file is assets/logo.png. Clear this field to fall back to the built-in mark." }
+          - name: phone
+            label: Phone
+            widget: object
+            fields:
+              - { name: display, label: Number as shown, widget: string, hint: "+91 97445 87777" }
+              - { name: short, label: Short form for buttons, widget: string, hint: "97445 87777" }
+              - { name: tel, label: Number for tap-to-call, widget: string, hint: "+919744587777" }
+              - { name: whatsapp, label: Number for WhatsApp links, widget: string, hint: "919744587777, no plus sign" }
+          - { name: email, label: Email address, widget: string, required: false, hint: "Leave empty to hide the email row and footer link. The mailbox must exist before you show it." }
+          - { name: whatsapp_message, label: Pre-filled WhatsApp message, widget: string, hint: "The text that appears when someone taps a WhatsApp button." }
+          - name: instagram
+            label: Instagram
+            widget: object
+            fields:
+              - { name: handle, label: Handle as shown, widget: string, hint: "@universitycredittransfer.in" }
+              - { name: url, label: Profile link, widget: string }
+          - name: offices
+            label: Offices
+            widget: list
+            fields:
+              - { name: name, label: City, widget: string }
+              - { name: address, label: Address, widget: text, hint: "Use <br> to break a line." }
+          - { name: locations_line, label: Short location line, widget: string, hint: "Calicut & Kochi, Kerala" }
+          - { name: footer_note, label: Footer description, widget: text }
+          - { name: disclaimer, label: Disclaimer, widget: text, hint: "Shown at the bottom of every page." }
+          - { name: copyright, label: Copyright line, widget: string }
+
+  # ------------------------------------------------------------------- pages
+  - name: pages
+    label: Pages
+    files:
+      # --------------------------------------------------------------- home
+      - name: home
+        label: Home
+        file: content/home.json
+        fields:
+          - name: meta
+            label: Browser title and search description
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Page title (about 60 characters), widget: string }
+              - { name: description, label: Search description (about 155 characters), widget: text }
+              - { name: og_title, label: Share title, widget: string }
+              - { name: og_description, label: Share description, widget: text }
+              - { name: og_type, label: Share type, widget: select, options: [website, article] }
+          - name: hero
+            label: Top of the page
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small label above the headline, widget: string }
+              - { name: title, label: Headline, widget: string, hint: "The last few words are shown in blue. They go in the next field." }
+              - { name: title_highlight, label: Headline in blue, widget: string }
+              - { name: lead, label: Intro paragraph, widget: text }
+              - { name: primary_button, label: WhatsApp button text, widget: string }
+              - { name: secondary_button, label: Second button text, widget: string, hint: "Scrolls to the enquiry form." }
+              - { name: note, label: Small line under the buttons, widget: string }
+              - { name: steps_title, label: Process card heading, widget: string }
+              - { name: steps, label: Process card steps, widget: list, field: { name: step, label: Step, widget: string } }
+          - name: trust
+            label: Strip under the top section
+            widget: list
+            fields:
+              - name: icon
+                label: Icon
+                widget: select
+                options: [shieldStrong, pinStrong, transferStrong, pin, transfer, doc, layers, star, clock]
+              - { name: text, label: Text, widget: string }
+          - name: what
+            label: What credit transfer means
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - name: cards
+                label: Cards
+                widget: list
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+              - { name: note_title, label: Note, bold opening words, widget: string }
+              - { name: note, label: Note text, widget: text }
+          - name: who
+            label: Who this is for
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - name: cards
+                label: Cards
+                widget: list
+                fields:
+                  - name: icon
+                    label: Icon
+                    widget: select
+                    options: [doc, layers, pin, star, transfer, clock]
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+          - name: offer
+            label: What we do for you
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - name: cards
+                label: Cards
+                widget: list
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+          - name: faq
+            label: Common questions
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - name: items
+                label: Questions
+                widget: list
+                fields:
+                  - { name: question, label: Question, widget: string }
+                  - { name: answer, label: Answer, widget: markdown }
+                  - { name: open, label: Open by default, widget: boolean, default: false }
+          - name: instagram
+            label: Instagram block
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: string, hint: "The handle and full stop are added automatically." }
+              - { name: follow_text, label: Follow card text, widget: string }
+              - { name: button, label: Button text, widget: string }
+          - name: enquiry
+            label: Enquiry band
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - { name: whatsapp_button, label: WhatsApp button text, widget: string }
+              - { name: call_button, label: Call button text, widget: string }
+              - { name: note, label: Line above the checklist, widget: text }
+              - { name: ready, label: Checklist, widget: list, field: { name: item, label: Item, widget: string } }
+          - name: form
+            label: Enquiry form
+            widget: object
+            fields:
+              - { name: title, label: Form heading, widget: string }
+              - { name: intro, label: Form intro, widget: text }
+              - { name: name_placeholder, label: Name placeholder, widget: string }
+              - { name: phone_placeholder, label: Phone placeholder, widget: string }
+              - { name: stage_label, label: "Question: how far did you get", widget: string }
+              - { name: stages, label: Dropdown options, widget: list, field: { name: option, label: Option, widget: string } }
+              - { name: college_label, label: College question, widget: string }
+              - { name: college_placeholder, label: College placeholder, widget: string }
+              - { name: message_label, label: Free text question, widget: string }
+              - { name: message_placeholder, label: Free text placeholder, widget: string }
+              - { name: submit_label, label: Send button text, widget: string }
+              - { name: note, label: Small print under the button, widget: text, hint: "The phone number and link are added automatically." }
+
+      # ------------------------------------------------------------ process
+      - name: process
+        label: How it works
+        file: content/process.json
+        fields:
+          - name: meta
+            label: Browser title and search description
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Page title (about 60 characters), widget: string }
+              - { name: description, label: Search description (about 155 characters), widget: text }
+              - { name: og_title, label: Share title, widget: string }
+              - { name: og_description, label: Share description, widget: text }
+              - { name: og_type, label: Share type, widget: select, options: [website, article] }
+          - name: hero
+            label: Top of the page
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small label, widget: string }
+              - { name: title, label: Headline, widget: string }
+              - { name: lead, label: Intro paragraph, widget: text }
+          - name: steps
+            label: The steps
+            widget: list
+            fields:
+              - name: tag
+                label: Who does it
+                widget: select
+                options: [You, "We do", University]
+              - { name: title, label: Step title, widget: string }
+              - { name: text, label: Step text, widget: text }
+          - name: timeline
+            label: How long it takes
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - { name: body, label: Body, widget: text }
+              - { name: note_title, label: Note, bold opening words, widget: string }
+              - { name: note, label: Note text, widget: text }
+          - name: risks
+            label: What can go wrong
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - name: cards
+                label: Cards
+                widget: list
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+          - name: cta
+            label: Closing band
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: whatsapp_button, label: WhatsApp button text, widget: string }
+              - { name: call_button, label: Call button text, widget: string }
+
+      # -------------------------------------------------------- eligibility
+      - name: eligibility
+        label: Eligibility and documents
+        file: content/eligibility.json
+        fields:
+          - name: meta
+            label: Browser title and search description
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Page title (about 60 characters), widget: string }
+              - { name: description, label: Search description (about 155 characters), widget: text }
+              - { name: og_title, label: Share title, widget: string }
+              - { name: og_description, label: Share description, widget: text }
+              - { name: og_type, label: Share type, widget: select, options: [website, article] }
+          - name: hero
+            label: Top of the page
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small label, widget: string }
+              - { name: title, label: Headline, widget: string }
+              - { name: lead, label: Intro paragraph, widget: text }
+          - name: who
+            label: Who can usually apply
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - name: cards
+                label: Cards
+                widget: list
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+              - { name: note_title, label: Note, bold opening words, widget: string }
+              - { name: note, label: Note text, widget: text }
+          - name: criteria
+            label: What the university looks at
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - name: cards
+                label: Cards
+                widget: list
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+              - { name: outro, label: Closing paragraph, widget: text }
+          - name: documents
+            label: Documents to keep ready
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: items, label: Documents, widget: list, field: { name: item, label: Document, widget: string } }
+              - { name: note_title, label: Note, bold opening words, widget: string }
+              - { name: note, label: Note text, widget: text }
+          - name: limits
+            label: When it may not work
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - { name: items, label: Reasons, widget: list, field: { name: item, label: Reason, widget: string } }
+              - { name: outro, label: Closing paragraph, widget: text }
+          - name: cta
+            label: Closing band
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: whatsapp_button, label: WhatsApp button text, widget: string }
+              - { name: call_button, label: Call button text, widget: string }
+
+      # ------------------------------------------------------------ contact
+      - name: contact
+        label: Enquire page
+        file: content/contact.json
+        fields:
+          - name: meta
+            label: Browser title and search description
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Page title (about 60 characters), widget: string }
+              - { name: description, label: Search description (about 155 characters), widget: text }
+              - { name: og_title, label: Share title, widget: string }
+              - { name: og_description, label: Share description, widget: text }
+              - { name: og_type, label: Share type, widget: select, options: [website, article] }
+          - name: hero
+            label: Top of the page
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small label, widget: string }
+              - { name: title, label: Headline, widget: string }
+              - { name: lead, label: Intro paragraph, widget: text }
+          - name: rows
+            label: Contact list labels
+            widget: object
+            fields:
+              - { name: phone_label, label: Phone row label, widget: string }
+              - { name: whatsapp_label, label: WhatsApp row label, widget: string }
+              - { name: whatsapp_text, label: WhatsApp row link text, widget: string }
+              - { name: email_label, label: Email row label, widget: string }
+              - { name: email_hint, label: Email row hint, widget: string }
+              - { name: offices_label, label: Offices row label, widget: string }
+              - { name: offices_text, label: Offices row text, widget: string }
+          - name: instagram
+            label: Instagram heading
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+          - name: ready
+            label: What to have ready
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: items, label: Items, widget: list, field: { name: item, label: Item, widget: string } }
+              - { name: outro, label: Closing paragraph, widget: text }
+          - name: form
+            label: Enquiry form
+            widget: object
+            fields:
+              - { name: title, label: Form heading, widget: string }
+              - { name: intro, label: Form intro, widget: text }
+              - { name: name_placeholder, label: Name placeholder, widget: string }
+              - { name: phone_placeholder, label: Phone placeholder, widget: string }
+              - { name: stage_label, label: "Question: how far did you get", widget: string }
+              - { name: stages, label: Dropdown options, widget: list, field: { name: option, label: Option, widget: string } }
+              - { name: college_label, label: College question, widget: string }
+              - { name: college_placeholder, label: College placeholder, widget: string }
+              - { name: message_label, label: Free text question, widget: string }
+              - { name: message_placeholder, label: Free text placeholder, widget: string }
+              - { name: submit_label, label: Send button text, widget: string }
+              - { name: note, label: Small print under the button, widget: text, hint: "The phone number and link are added automatically." }
