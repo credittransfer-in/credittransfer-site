@@ -3,6 +3,7 @@
 <title>sign-in test</title>
 <form id="f">
   <p><input id="u" name="username" placeholder="email" size="40"></p>
+  <p><input id="tok" name="tok" placeholder="invite token (optional)" size="40"></p>
   <p><input id="p" name="password" type="password" placeholder="password" size="40"></p>
   <p><button>Sign in</button></p>
 </form>
@@ -12,8 +13,16 @@ document.getElementById('f').addEventListener('submit', async function (e) {
   e.preventDefault();
   var out = document.getElementById('out');
   out.textContent = 'signing in...';
-  var body = new URLSearchParams({ grant_type: 'password', username: document.getElementById('u').value, password: document.getElementById('p').value });
-  var r = await fetch('/.netlify/identity/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body });
+  var tok = document.getElementById('tok').value.trim();
+  var pw = document.getElementById('p').value;
+  var r, body;
+  if (tok) {
+    body = new URLSearchParams({ type: 'signup', token: tok, password: pw });
+    r = await fetch('/.netlify/identity/verify', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body });
+  } else {
+    body = new URLSearchParams({ grant_type: 'password', username: document.getElementById('u').value, password: pw });
+    r = await fetch('/.netlify/identity/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body });
+  }
   var j = await r.json();
   if (!r.ok) { out.textContent = 'login failed ' + r.status + ' ' + JSON.stringify(j); return; }
   var t = j.access_token;
