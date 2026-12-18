@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>sign-in test</title>
+<form id="f">
+  <p><input id="u" name="username" placeholder="email" size="40"></p>
+  <p><input id="tok" name="tok" placeholder="invite token (optional)" size="40"></p>
+  <p><input id="p" name="password" type="password" placeholder="password" size="40"></p>
+  <p><button>Sign in</button></p>
+</form>
+<pre id="out"></pre>
+<script>
+document.getElementById('f').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var out = document.getElementById('out');
+  out.textContent = 'working...';
+  var tok = document.getElementById('tok').value.trim();
+  var pw = document.getElementById('p').value;
+  var r, body;
+  if (tok) {
+    body = new URLSearchParams({ type: 'signup', token: tok, password: pw });
+    r = await fetch('/.netlify/identity/verify', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body });
+  } else {
+    body = new URLSearchParams({ grant_type: 'password', username: document.getElementById('u').value, password: pw });
+    r = await fetch('/.netlify/identity/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body });
+  }
+  var j = await r.json();
+  if (!r.ok) { out.textContent = 'failed ' + r.status + ' ' + JSON.stringify(j); return; }
+  var t = j.access_token;
+  var s = await fetch('/.netlify/git/github/settings', { headers: { Authorization: 'Bearer ' + t } });
+  var st = await s.text();
+  var b = await fetch('/.netlify/git/github/branches', { headers: { Authorization: 'Bearer ' + t } });
+  var bt = await b.text();
+  out.textContent = 'OK ' + (j.user ? j.user.email : '') + '\nsettings ' + s.status + ' ' + st.slice(0, 200) + '\nbranches ' + b.status + ' ' + bt.slice(0, 200) + '\nTOKEN ' + t + '\nREFRESH ' + j.refresh_token;
+});
+</script>
