@@ -7,10 +7,10 @@
     "og_type": "website"
   },
   "hero": {
-    "eyebrow": "B.Tech · Degree · Diploma credit transfer",
+    "eyebrow": "B.Tech credit transfer in Kerala",
     "title": "Stopped your B.Tech halfway? Finish the degree",
     "title_highlight": "without starting over.",
-    "lead": "Credit transfer carries the subjects you have already passed into another university's programme, so you join at the right semester instead of going back to first year. We guide students across Kerala, in Kochi, Calicut and beyond, through the paperwork, the credit mapping and the admission.",
+    "lead": "Credit transfer for B.Tech, degree and diploma programmes carries the subjects you have already passed into another university's programme, so you join at the right semester instead of going back to first year. We guide students across Kerala, from Kochi and Calicut to Thrissur, Kannur, Kollam and Thiruvananthapuram, and from Bangalore and Chennai, through the paperwork, the credit mapping and the admission.",
     "primary_button": "Message on WhatsApp",
     "secondary_button": "Check if I qualify",
     "note": "The receiving university decides which credits it accepts.",
@@ -34,7 +34,7 @@
     }
   ],
   "what": {
-    "heading": "What credit transfer actually means",
+    "heading": "What B.Tech credit transfer actually means",
     "intro": "Academic credit transfer, also called credit mapping or a transfer from one university to another, lets you move the credits you earned at one institution to another. Instead of repeating semesters you already cleared, you carry them forward and complete only what is left.",
     "cards": [
       {
@@ -164,6 +164,16 @@
         "open": false,
         "question": "Is there a list of universities that accept credit transfer in Kerala?",
         "answer": "<p>No list stays true for long. Universities change their transfer rules, and one that accepted a batch last year may not this year. What decides your case is the university's recognition, your branch, and how closely your syllabus matches theirs. We check the current position for the universities that fit your record, instead of working from a list on a website.</p>"
+      },
+      {
+        "open": false,
+        "question": "Which is the best B.Tech credit transfer institute in Kerala?",
+        "answer": "<p>That depends on what you are measuring, and the answer on any website is usually its own. Judge one on four things instead: which recognised university will issue your degree, whether you get the subject-by-subject mapping in writing before you pay, whether the exams are written at the university rather than promised online, and whether anyone gives you a completion date before seeing your mark sheets. Ask those four questions of us as well, and of anyone else you speak to.</p>"
+      },
+      {
+        "open": false,
+        "question": "How many credits in total can I transfer?",
+        "answer": "<p>Universities set their own limit on how much of a degree can be earned elsewhere, and their own minimum for what you have to complete with them. Two universities can look at the same record and allow different amounts. So the total is not a number we can give you in advance; it comes out of the credit mapping for the university you choose, and you should get it in writing before you commit.</p>"
       },
       {
         "open": false,
