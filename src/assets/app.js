@@ -116,3 +116,47 @@
     if (revealed || ++tries > 40) clearInterval(timer);
   }, 500);
 })();
+
+
+/* Header logo: single click goes home, a quick double click opens the content
+   manager at /admin/. The owner asked for this as a shortcut for himself; it is
+   deliberately silent for everyone else, so there is no label, tooltip or hint
+   anywhere on the page. Keyboard activation is left alone, and modifier or
+   middle clicks still do what the browser normally does. */
+(function () {
+  var brand = document.querySelector(".site-header .brand");
+  if (!brand) return;
+
+  var DOUBLE_MS = 350;
+  var lastClick = 0;
+  var timer = null;
+  var href = brand.getAttribute("href") || "index.html";
+
+  function goHome() {
+    lastClick = 0;
+    timer = null;
+    window.location.href = href;
+  }
+
+  brand.addEventListener("click", function (event) {
+    // Keyboard (detail 0) and modified clicks keep their native behaviour.
+    if (event.detail === 0) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    var now = new Date().getTime();
+
+    if (timer && now - lastClick < DOUBLE_MS) {
+      event.preventDefault();
+      clearTimeout(timer);
+      timer = null;
+      lastClick = 0;
+      window.location.href = "/admin/";
+      return;
+    }
+
+    event.preventDefault();
+    lastClick = now;
+    clearTimeout(timer);
+    timer = setTimeout(goHome, DOUBLE_MS);
+  });
+})();
