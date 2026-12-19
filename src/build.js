@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds the credittransfer.in static site from content/*.json and src/templates.
+ * Builds the universitycredittransfer.in static site from content/*.json and src/templates.
  *
  *   node src/build.js
  *
@@ -214,7 +214,7 @@ function stripTags(html) {
 }
 
 function buildSchema(site, content, page) {
-  const base = "https://credittransfer.in";
+  const base = "https://universitycredittransfer.in";
   const org = {
     "@type": "Organization",
     "@id": base + "/#organization",
@@ -282,7 +282,7 @@ function buildSchema(site, content, page) {
 function sitemap(pages) {
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
   const urls = pages.map((page) => {
-    const loc = "https://credittransfer.in/" + (page.file === "index.html" ? "" : page.file);
+    const loc = "https://universitycredittransfer.in/" + (page.file === "index.html" ? "" : page.file);
     return "  <url>\n" +
       "    <loc>" + loc + "</loc>\n" +
       "    <lastmod>" + today + "</lastmod>\n" +
@@ -331,7 +331,7 @@ function main() {
   }
 
   fs.writeFileSync(path.join(OUT_DIR, "sitemap.xml"), sitemap(pages));
-  fs.writeFileSync(path.join(OUT_DIR, "robots.txt"), "User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: https://credittransfer.in/sitemap.xml\n");
+  fs.writeFileSync(path.join(OUT_DIR, "robots.txt"), "User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: https://universitycredittransfer.in/sitemap.xml\n");
 
   copyDir(ASSET_DIR, path.join(OUT_DIR, "assets"));
   copyDir(path.join(ROOT, "src", "admin"), path.join(OUT_DIR, "admin"));
