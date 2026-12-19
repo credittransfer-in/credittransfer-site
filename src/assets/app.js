@@ -154,3 +154,43 @@
     done.focus();
   }
 })();
+
+/* The owner's shortcut: double-click the header logo to open the content
+   manager at /admin/. A single click still goes home, a double tap on a phone
+   lands on /admin/, and ordinary visitors get no hint that it exists. This sits
+   in its own block, outside the enquiry form code, so it runs on every page. */
+(function () {
+  var brand = document.querySelector(".site-header .brand");
+  if (!brand) return;
+
+  var ADMIN = "/admin/";
+  var DOUBLE_MS = 350;
+  var timer = null;
+
+  brand.addEventListener("click", function (event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+      event.preventDefault();
+      window.location.href = ADMIN;
+      return;
+    }
+
+    event.preventDefault();
+    timer = setTimeout(function () {
+      timer = null;
+      window.location.href = brand.getAttribute("href") || "/";
+    }, DOUBLE_MS);
+  });
+
+  // Enter on the logo is one navigation, so cancel the pending single click.
+  brand.addEventListener("keydown", function (event) {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+  });
+})();

@@ -46,6 +46,38 @@ const ICONS = {
   mark: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h7l4 4v12H7z"/><path d="M9.5 13.5h5"/><path d="M12 11l2.5 2.5L12 16"/></svg>'
 };
 
+/* ------------------------------------------------------------ first paint */
+
+/* The stylesheet travels inside the page. On a slow or flaky connection the
+   separate CSS request could fail after the HTML had already painted, and the
+   site showed up unstyled: the brand mark rendered at full size and the nav as
+   a bulleted list. Inlining removes that request entirely. The external file is
+   still published for anything that asks for it, and the icon SVGs carry their
+   own width and height so they can never balloon if a style is late. */
+
+let INLINE_CSS = null;
+
+function inlineCss() {
+  if (INLINE_CSS === null) {
+    INLINE_CSS = fs.readFileSync(path.join(ASSET_DIR, "styles.css"), "utf8")
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\s+/g, " ")
+      .replace(/\s*([{}])\s*/g, "$1")
+      .replace(/;}/g, "}")
+      // Relative asset URLs resolve against the stylesheet's folder, not the
+      // page. Inlined, they would look for the font at the site root.
+      .replace(/url\((["']?)(?!(?:data:|https?:|\/|#))([^"')]+)\1\)/g, 'url("/assets/$2")')
+      .trim();
+  }
+  return INLINE_CSS;
+}
+
+function firstPaint(html) {
+  return html
+    .replace(/<link[^>]*href="[^"]*styles\.css"[^>]*>/g, "<style>" + inlineCss() + "</style>")
+    .replace(/<svg (?![^>]*\swidth=)/g, '<svg width="24" height="24" ');
+}
+
 /* ------------------------------------------------------------- helpers */
 
 function esc(value) {
@@ -329,7 +361,7 @@ function main() {
     };
     ctx.schema = JSON.stringify(buildSchema(site, content, page), null, 2);
     const html = render(template, ctx);
-    fs.writeFileSync(path.join(OUT_DIR, page.file), html);
+    fs.writeFileSync(path.join(OUT_DIR, page.file), firstPaint(html));
     console.log("built", page.file, (html.length / 1024).toFixed(1) + " KB");
   }
 
@@ -341,6 +373,17 @@ function main() {
   // paths stop returning the home page as a 200 (soft 404).
   const STATIC_DIR = path.join(ROOT, "src", "static");
   if (fs.existsSync(STATIC_DIR)) copyDir(STATIC_DIR, OUT_DIR);
+  // Plain-HTML files that ship from src/static (the 404 page) get the same
+  // treatment. Already-built pages have no stylesheet link left, so this stays
+  // idempotent and is safe to run on every build.
+  fs.readdirSync(OUT_DIR).filter(function (name) {
+    return name.endsWith(".html");
+  }).forEach(function (name) {
+    const file = path.join(OUT_DIR, name);
+    const source = fs.readFileSync(file, "utf8");
+    const patched = firstPaint(source);
+    if (patched !== source) fs.writeFileSync(file, patched);
+  });
   fs.copyFileSync(path.join(ASSET_DIR, "favicon.ico"), path.join(OUT_DIR, "favicon.ico"));
   copyDir(path.join(ROOT, "src", "admin"), path.join(OUT_DIR, "admin"));
   // The CMS lives at /admin/, so a relative image path in a content file resolves

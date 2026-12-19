@@ -1618,3 +1618,8 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .topbar__links a { transition: none; }
 }
+
+/* The call button carries a phone glyph. An inline SVG with a viewBox and no
+   width or height collapses to nothing in a flex row, so give it a size here
+   and let the attributes on the icon act as the no-CSS fallback. */
+.header-call svg { width: 16px; height: 16px; flex: none; }
