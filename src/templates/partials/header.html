@@ -15,11 +15,15 @@
       </span>
       {{ site.name }}
     </a>
-    <nav class="nav" aria-label="Main">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="nav" id="site-menu" aria-label="Main">
       <a href="index.html"{{#if page.isHome}} aria-current="page"{{/if}}>Home</a>
       <a href="how-credit-transfer-works.html"{{#if page.isProcess}} aria-current="page"{{/if}}>How it works</a>
       <a href="credit-transfer-eligibility.html"{{#if page.isEligibility}} aria-current="page"{{/if}}>Eligibility &amp; documents</a>
       <a href="enquire.html"{{#if page.isContact}} aria-current="page"{{/if}}>Enquire</a>
+      <a class="nav__call" href="tel:{{ site.phone.tel }}">Call {{ site.phone.short }}</a>
     </nav>
     <a class="header-call" href="tel:{{ site.phone.tel }}">
       {{ icon "phone" }}
@@ -27,3 +31,43 @@
     </a>
   </div>
 </header>
+
+<script>
+(function () {
+  var toggle = document.getElementById('nav-toggle');
+  var menu = document.getElementById('site-menu');
+  if (!toggle || !menu) return;
+
+  function setOpen(open) {
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.classList.toggle('is-open', open);
+  }
+
+  function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
+
+  toggle.addEventListener('click', function () {
+    var open = !isOpen();
+    setOpen(open);
+    if (open) {
+      var first = menu.querySelector('a');
+      if (first) first.focus();
+    }
+  });
+
+  menu.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('a') : null;
+    if (link) setOpen(false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) { setOpen(false); toggle.focus(); }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!isOpen()) return;
+    if (menu.contains(e.target) || toggle.contains(e.target)) return;
+    setOpen(false);
+  });
+})();
+</script>
