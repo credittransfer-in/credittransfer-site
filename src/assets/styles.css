@@ -1538,9 +1538,9 @@ textarea:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 34px;
-  padding-top: 5px;
-  padding-bottom: 5px;
+  min-height: 38px;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .topbar__claim {
@@ -1574,6 +1574,7 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 11px 0;
   color: rgba(255, 255, 255, .9);
   text-decoration: none;
   font-weight: 600;
