@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
-<header class="site-header"><div class="wrap"><a class="brand" href="/"><span class="brand__mark"><img src="/assets/logo.png" alt="" width="36" height="36"></span> University Credit Transfer</a></div></header>
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><span class="brand__mark"><img src="/assets/logo.png" alt="" width="36" height="36"></span> University Credit Transfer</a><button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span></button><nav class="nav" id="site-menu" aria-label="Main"><a href="/">Home</a><a href="/how-credit-transfer-works">How it works</a><a href="/credit-transfer-eligibility">Eligibility &amp; documents</a><a href="/enquire">Enquire</a><a class="nav__call" href="tel:+919744587777">Call 97445 87777</a></nav></div></header>
 <main class="wrap" style="padding:72px 20px 96px;max-width:44rem">
   <p style="font-weight:600;color:#1558d6;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem">404</p>
   <h1 style="margin:.4em 0 .5em">That page is not here</h1>
@@ -27,5 +27,35 @@
   </ul>
   <p style="margin-top:2em"><a class="btn" href="/">Go to the home page</a></p>
 </main>
+<script>
+(function () {
+  var toggle = document.getElementById('nav-toggle');
+  var menu = document.getElementById('site-menu');
+  if (!toggle || !menu) return;
+  function setOpen(open) {
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.classList.toggle('is-open', open);
+  }
+  function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
+  toggle.addEventListener('click', function () {
+    var open = !isOpen();
+    setOpen(open);
+    if (open) { var first = menu.querySelector('a'); if (first) first.focus(); }
+  });
+  menu.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('a') : null;
+    if (link) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) { setOpen(false); toggle.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!isOpen()) return;
+    if (menu.contains(e.target) || toggle.contains(e.target)) return;
+    setOpen(false);
+  });
+})();
+</script>
 </body>
 </html>
