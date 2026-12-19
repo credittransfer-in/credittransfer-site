@@ -362,6 +362,80 @@ em { font-style: italic; }
 
 @media (min-width: 720px) { .header-call { display: inline-flex; } }
 
+/* ---------- mobile menu ---------- */
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.nav-toggle:hover { border-color: var(--line-2); background: rgba(255, 255, 255, .6); }
+.nav-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.nav-toggle__bars { position: relative; display: block; width: 18px; height: 12px; }
+
+.nav-toggle__bars span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.6px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .28s var(--ease), opacity .2s ease, top .28s var(--ease);
+}
+
+.nav-toggle__bars span:nth-child(1) { top: 0; }
+.nav-toggle__bars span:nth-child(2) { top: 5.2px; }
+.nav-toggle__bars span:nth-child(3) { top: 10.4px; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars span:nth-child(1) { top: 5.2px; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars span:nth-child(3) { top: 5.2px; transform: rotate(-45deg); }
+
+@media (min-width: 920px) { .nav-toggle { display: none; } }
+
+.nav__call { display: none; }
+
+@media (max-width: 919px) {
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 0 8px;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 40px rgba(15, 26, 38, .10);
+  }
+
+  .nav.is-open { display: flex; }
+
+  .nav a { padding: 14px 24px; font-size: 1rem; }
+  .nav a::after { display: none; }
+  .nav a + a { border-top: 1px solid var(--line); }
+  .nav a[aria-current="page"] { color: var(--accent); }
+  .nav__call { display: block; color: var(--accent); font-weight: 600; }
+}
+
+@media (max-width: 919px) and (prefers-reduced-motion: no-preference) {
+  .nav.is-open { animation: menu-in .22s var(--ease) both; }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+}
+
 /* ---------- buttons ---------- */
 
 .btn {
