@@ -222,28 +222,6 @@
       "How many subjects are still pending"
     ]
   },
-  "form": {
-    "title": "Share a few details and explore your academic options",
-    "intro": "Name, number and where you stopped. We will call you back within one working day.",
-    "name_placeholder": "Full name",
-    "phone_placeholder": "10-digit mobile number",
-    "stage_label": "How far did you get?",
-    "stages": [
-      "1st year completed",
-      "2nd year completed",
-      "3rd year completed",
-      "Final year, backlogs pending",
-      "Diploma completed",
-      "Degree completed, want to change",
-      "Other / not sure"
-    ],
-    "college_label": "College and branch",
-    "college_placeholder": "e.g. GEC Thrissur, Mechanical",
-    "message_label": "Anything else",
-    "message_placeholder": "Backlogs, year you stopped, questions",
-    "submit_label": "Send on WhatsApp",
-    "note": "This opens WhatsApp with your details already written, and you send it from your own number. Nothing is stored on this website."
-  },
   "malayalam": {
     "heading": "മലയാളത്തിൽ ചോദ്യങ്ങൾ",
     "intro": "ഇംഗ്ലീഷിൽ വായിക്കാൻ ബുദ്ധിമുട്ടുണ്ടെങ്കിൽ, ഏറ്റവും പതിവായ മൂന്ന് ചോദ്യങ്ങൾ ഇവിടെ.",

@@ -297,6 +297,7 @@ function sitemap(pages) {
 
 function main() {
   const site = readJSON("site.json");
+  const sharedForm = readJSON("contact.json").form;
   const pages = [
     { file: "index.html", template: "home", content: "home.json", nav: "home", priority: "1.0" },
     { file: "how-credit-transfer-works.html", template: "process", content: "process.json", nav: "process", priority: "0.8" },
@@ -312,7 +313,9 @@ function main() {
     const content = readJSON(page.content);
     const ctx = {
       site,
-      form: content.form,
+      // One form, three placements: the definition lives in content/contact.json
+      // and every page renders the same partial from it.
+      form: sharedForm,
       page: {
         nav: page.nav,
         file: page.file,

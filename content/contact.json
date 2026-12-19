@@ -34,25 +34,48 @@
     "outro": "That is enough for us to give you a first reading. Documents can follow afterwards."
   },
   "form": {
-    "title": "Send an enquiry",
-    "intro": "Name, number and where you stopped. We will call you back within one working day.",
-    "name_placeholder": "Full name",
+    "title": "Check Eligibility",
+    "intro": "Share a few details to explore your academic options.",
+    "name_label": "Full Name",
+    "name_placeholder": "Your full name",
+    "phone_label": "Mobile Number",
     "phone_placeholder": "10-digit mobile number",
-    "stage_label": "How far did you get?",
-    "stages": [
-      "1st year completed",
-      "2nd year completed",
-      "3rd year completed",
-      "Final year, backlogs pending",
-      "Diploma completed",
-      "Degree completed, want to change",
-      "Other / not sure"
+    "email_label": "Email Address",
+    "optional": "(optional)",
+    "email_placeholder": "you@example.com",
+    "branch_label": "Engineering Branch",
+    "branches": [
+      "Computer Science",
+      "Electronics and Communication",
+      "Electrical and Electronics",
+      "Mechanical",
+      "Civil",
+      "Information Technology",
+      "Artificial Intelligence / Data Science",
+      "Other"
     ],
-    "college_label": "College and branch",
-    "college_placeholder": "e.g. GEC Thrissur, Mechanical",
-    "message_label": "Anything else",
-    "message_placeholder": "Backlogs, year you stopped, questions",
-    "submit_label": "Send on WhatsApp",
-    "note": "This opens WhatsApp with your details already written, and you send it from your own number. Nothing is stored on this website."
+    "university_label": "Previous University",
+    "university_placeholder": "e.g. APJ Abdul Kalam Technological University",
+    "year_label": "Completion Year",
+    "years": [
+      "2026",
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2021",
+      "2020",
+      "2019",
+      "2018",
+      "2017",
+      "2016",
+      "2015",
+      "Earlier"
+    ],
+    "submit_label": "Submit enquiry",
+    "confirm_title": "We have your details",
+    "confirm_text": "We have your details and will call you on this number.",
+    "error_text": "Something went wrong at our end. Please try again, or send the same details on WhatsApp.",
+    "note": "Your details go to our team only and are not shared with anyone else."
   }
 }

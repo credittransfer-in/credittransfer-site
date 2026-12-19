@@ -2,36 +2,52 @@
   <h2 class="mt-0" style="font-size:1.25rem">{{ form.title }}</h2>
   <p style="font-size:.95rem">{{ form.intro }}</p>
   <form id="enquiry-form" novalidate>
+    <input type="text" name="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <input type="hidden" name="t" id="form-started" value="">
     <div class="field">
-      <label for="name">Your name</label>
+      <label for="name">{{ form.name_label }}</label>
       <input type="text" id="name" name="name" autocomplete="name" placeholder="{{ form.name_placeholder }}">
       <p class="field__error">Please enter your name.</p>
     </div>
     <div class="field">
-      <label for="phone">Mobile number</label>
+      <label for="phone">{{ form.phone_label }}</label>
       <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="numeric" placeholder="{{ form.phone_placeholder }}">
       <p class="field__error">Please enter a 10-digit mobile number.</p>
     </div>
     <div class="field">
-      <label for="stage">{{ form.stage_label }}</label>
-      <select id="stage" name="stage">
-        {{#each form.stages}}<option>{{ this }}</option>
+      <label for="email">{{ form.email_label }} <span style="font-weight:400;color:var(--muted)">{{ form.optional }}</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" placeholder="{{ form.email_placeholder }}">
+      <p class="field__error">Please check the email address.</p>
+    </div>
+    <div class="field">
+      <label for="branch">{{ form.branch_label }}</label>
+      <select id="branch" name="branch">
+        {{#each form.branches}}<option>{{ this }}</option>
         {{/each}}
       </select>
+      <p class="field__error">Please choose your branch.</p>
     </div>
     <div class="field">
-      <label for="college">{{ form.college_label }} <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
-      <input type="text" id="college" name="college" placeholder="{{ form.college_placeholder }}">
+      <label for="university">{{ form.university_label }}</label>
+      <input type="text" id="university" name="university" placeholder="{{ form.university_placeholder }}">
+      <p class="field__error">Please enter your previous university.</p>
     </div>
     <div class="field">
-      <label for="message">{{ form.message_label }} <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
-      <textarea id="message" name="message" placeholder="{{ form.message_placeholder }}"></textarea>
+      <label for="year">{{ form.year_label }}</label>
+      <select id="year" name="year">
+        {{#each form.years}}<option>{{ this }}</option>
+        {{/each}}
+      </select>
+      <p class="field__error">Please choose your completion year.</p>
     </div>
-    <button type="submit" class="btn btn--wa btn--block">
-      {{ icon "whatsapp" }}
-      {{ form.submit_label }}
-    </button>
+    <button type="submit" class="btn btn--block">{{ form.submit_label }}</button>
     <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-    <p class="form-note">{{ form.note }} Prefer to talk? Call <a href="tel:{{ site.phone.tel }}">{{ site.phone.short }}</a>.</p>
+    <div class="form-done" id="form-done" hidden>
+      <h3>{{ form.confirm_title }}</h3>
+      <p>{{ form.confirm_text }}</p>
+      <p><a class="btn btn--wa" id="wa-open" href="#" target="_blank" rel="noopener">Open WhatsApp</a></p>
+      <p class="form-note">Prefer to talk now? Call <a href="tel:{{ site.phone.tel }}">{{ site.phone.short }}</a>.</p>
+    </div>
+    <p class="form-note">{{ form.note }}</p>
   </form>
 </div>

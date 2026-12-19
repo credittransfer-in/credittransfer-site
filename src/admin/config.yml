@@ -192,22 +192,6 @@ collections:
               - { name: call_button, label: Call button text, widget: string }
               - { name: note, label: Line above the checklist, widget: text }
               - { name: ready, label: Checklist, widget: list, field: { name: item, label: Item, widget: string } }
-          - name: form
-            label: Enquiry form
-            widget: object
-            fields:
-              - { name: title, label: Form heading, widget: string }
-              - { name: intro, label: Form intro, widget: text }
-              - { name: name_placeholder, label: Name placeholder, widget: string }
-              - { name: phone_placeholder, label: Phone placeholder, widget: string }
-              - { name: stage_label, label: "Question: how far did you get", widget: string }
-              - { name: stages, label: Dropdown options, widget: list, field: { name: option, label: Option, widget: string } }
-              - { name: college_label, label: College question, widget: string }
-              - { name: college_placeholder, label: College placeholder, widget: string }
-              - { name: message_label, label: Free text question, widget: string }
-              - { name: message_placeholder, label: Free text placeholder, widget: string }
-              - { name: submit_label, label: Send button text, widget: string }
-              - { name: note, label: Small print under the button, widget: text, hint: "The phone number and link are added automatically." }
 
       # ------------------------------------------------------------ process
       - name: process
@@ -390,18 +374,25 @@ collections:
               - { name: items, label: Items, widget: list, field: { name: item, label: Item, widget: string } }
               - { name: outro, label: Closing paragraph, widget: text }
           - name: form
-            label: Enquiry form
+            label: Enquiry form (one form, used on Home, How it works and Enquire)
             widget: object
             fields:
               - { name: title, label: Form heading, widget: string }
               - { name: intro, label: Form intro, widget: text }
+              - { name: name_label, label: "Field: name", widget: string }
               - { name: name_placeholder, label: Name placeholder, widget: string }
-              - { name: phone_placeholder, label: Phone placeholder, widget: string }
-              - { name: stage_label, label: "Question: how far did you get", widget: string }
-              - { name: stages, label: Dropdown options, widget: list, field: { name: option, label: Option, widget: string } }
-              - { name: college_label, label: College question, widget: string }
-              - { name: college_placeholder, label: College placeholder, widget: string }
-              - { name: message_label, label: Free text question, widget: string }
-              - { name: message_placeholder, label: Free text placeholder, widget: string }
-              - { name: submit_label, label: Send button text, widget: string }
-              - { name: note, label: Small print under the button, widget: text, hint: "The phone number and link are added automatically." }
+              - { name: phone_label, label: "Field: mobile number", widget: string }
+              - { name: phone_placeholder, label: Mobile placeholder, widget: string }
+              - { name: email_label, label: "Field: email", widget: string }
+              - { name: optional, label: Text after the email label, widget: string, required: false }
+              - { name: email_placeholder, label: Email placeholder, widget: string }
+              - { name: branch_label, label: "Field: branch", widget: string }
+              - { name: branches, label: Branch options, widget: list, field: { name: option, label: Option, widget: string } }
+              - { name: university_label, label: "Field: previous university", widget: string }
+              - { name: university_placeholder, label: University placeholder, widget: string }
+              - { name: year_label, label: "Field: completion year", widget: string }
+              - { name: years, label: Completion year options, widget: list, field: { name: option, label: Option, widget: string } }
+              - { name: submit_label, label: Submit button text, widget: string }
+              - { name: confirm_title, label: Confirmation heading, widget: string }
+              - { name: confirm_text, label: Confirmation text, widget: text, hint: "Do not promise a callback time." }
+              - { name: note, label: Small print under the form, widget: text }
