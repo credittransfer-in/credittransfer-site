@@ -18,6 +18,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 
 const ROOT = path.resolve(__dirname, "..");
 const CONTENT_DIR = path.join(ROOT, "content");
@@ -125,8 +126,33 @@ function adminShortcut(html) {
   return html.replace("</body>", ADMIN_SHORTCUT + "\n</body>");
 }
 
+/* ------------------------------------------------------------ asset versions */
+
+/* The zone in front of the site instructs browsers to cache assets for four
+   hours, so a changed app.js could keep running from a visitor's cache long
+   after a deploy - once for four hours, and it looked like a broken site.
+   Stamping each script's URL with a hash of its own bytes gives a changed file
+   a new URL, so it is fetched at once, while an unchanged one stays cached. */
+
+const HASHES = {};
+
+function assetHash(file) {
+  if (!HASHES[file]) {
+    HASHES[file] = crypto.createHash("sha256")
+      .update(fs.readFileSync(path.join(ASSET_DIR, file)))
+      .digest("hex").slice(0, 10);
+  }
+  return HASHES[file];
+}
+
+function versionAssets(html) {
+  return html.replace(/src="assets\/([A-Za-z0-9_.-]+\.js)"/g, function (whole, file) {
+    return 'src="assets/' + file + "?v=" + assetHash(file) + '"';
+  });
+}
+
 function firstPaint(html) {
-  return adminShortcut(html)
+  return versionAssets(adminShortcut(html))
     .replace(/<link[^>]*href="[^"]*styles\.css"[^>]*>/g, "<style>" + inlineCss() + "</style>")
     .replace(/<svg (?![^>]*\swidth=)/g, '<svg width="24" height="24" ');
 }
