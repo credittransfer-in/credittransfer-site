@@ -1,3 +1,12 @@
+<div class="topbar">
+  <div class="wrap topbar__inner">
+    <p class="topbar__claim"><span class="topbar__dot" aria-hidden="true"></span>Admissions support available 24/7</p>
+    <p class="topbar__links">
+      <a class="topbar__tel" href="tel:{{ site.phone.tel }}">{{ icon "phoneThin" }}<span>{{ site.phone.short }}</span></a>
+      <a class="topbar__wa" href="https://wa.me/{{ site.phone.whatsapp }}?text={{ encode site.whatsapp_message }}" target="_blank" rel="noopener">{{ icon "whatsapp" }}<span>WhatsApp</span></a>
+    </p>
+  </div>
+</div>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html">

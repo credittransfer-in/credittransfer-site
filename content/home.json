@@ -12,7 +12,7 @@
     "title_highlight": "without starting over.",
     "lead": "Credit transfer for B.Tech, degree and diploma programmes carries the subjects you have already passed into another university's programme, so you join at the right semester instead of going back to first year. We guide students across Kerala, from Kochi and Calicut to Thrissur, Kannur, Kollam and Thiruvananthapuram, and from Bangalore and Chennai, through the paperwork, the credit mapping and the admission.",
     "primary_button": "Message on WhatsApp",
-    "secondary_button": "Check if I qualify",
+    "secondary_button": "Check your credit transfer eligibility",
     "note": "The receiving university decides which credits it accepts.",
     "steps_title": "The process at a glance",
     "steps": [
@@ -223,7 +223,7 @@
     ]
   },
   "form": {
-    "title": "Send an enquiry",
+    "title": "Share a few details and explore your academic options",
     "intro": "Name, number and where you stopped. We will call you back within one working day.",
     "name_placeholder": "Full name",
     "phone_placeholder": "10-digit mobile number",
