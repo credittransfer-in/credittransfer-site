@@ -1508,3 +1508,9 @@ textarea:focus-visible {
 @media (max-width: 719px) {
   .ml-block { padding: 18px 18px 6px; }
 }
+
+.offer__universities {
+  margin: 1.5rem 0 0;
+  font-size: .95rem;
+  color: var(--muted);
+}
