@@ -1623,3 +1623,6 @@ textarea:focus-visible {
    width or height collapses to nothing in a flex row, so give it a size here
    and let the attributes on the icon act as the no-CSS fallback. */
 .header-call svg { width: 16px; height: 16px; flex: none; }
+
+/* The footer mark is the same owner shortcut, so a double tap must not zoom. */
+.site-footer .footer-brand { touch-action: manipulation; }

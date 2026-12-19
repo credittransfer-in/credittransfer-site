@@ -155,42 +155,51 @@
   }
 })();
 
-/* The owner's shortcut: double-click the header logo to open the content
-   manager at /admin/. A single click still goes home, a double tap on a phone
-   lands on /admin/, and ordinary visitors get no hint that it exists. This sits
-   in its own block, outside the enquiry form code, so it runs on every page. */
+/* The owner's shortcut: double-click the brand mark to open the content
+   manager at /admin/. In the header a single click still goes home; in the
+   footer a single click does nothing. Ordinary visitors get no hint that it
+   exists. This sits in its own block, outside the enquiry form code, so it runs
+   on every page. */
 (function () {
-  var brand = document.querySelector(".site-header .brand");
-  if (!brand) return;
-
   var ADMIN = "/admin/";
   var DOUBLE_MS = 350;
-  var timer = null;
 
-  brand.addEventListener("click", function (event) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  function wire(el, goHomeOnSingleClick) {
+    if (!el) return;
+    var timer = null;
 
-    if (timer) {
-      clearTimeout(timer);
-      timer = null;
-      event.preventDefault();
-      window.location.href = ADMIN;
-      return;
-    }
+    el.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-    event.preventDefault();
-    timer = setTimeout(function () {
-      timer = null;
-      window.location.href = brand.getAttribute("href") || "/";
-    }, DOUBLE_MS);
-  });
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+        event.preventDefault();
+        window.location.href = ADMIN;
+        return;
+      }
 
-  // Enter on the logo is one navigation, so cancel the pending single click.
-  brand.addEventListener("keydown", function (event) {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    if (timer) {
-      clearTimeout(timer);
-      timer = null;
-    }
-  });
+      if (goHomeOnSingleClick) {
+        event.preventDefault();
+        timer = setTimeout(function () {
+          timer = null;
+          window.location.href = el.getAttribute("href") || "/";
+        }, DOUBLE_MS);
+      } else {
+        timer = setTimeout(function () { timer = null; }, DOUBLE_MS);
+      }
+    });
+
+    // Enter on the header logo is one navigation, so cancel the pending click.
+    el.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+    });
+  }
+
+  wire(document.querySelector(".site-header .brand"), true);
+  wire(document.querySelector(".site-footer .footer-brand"), false);
 })();
