@@ -15,37 +15,61 @@
     {
       "tag": "You",
       "title": "Send your documents",
-      "text": "Your mark sheets for every semester you completed, copies of the syllabus for those subjects if you have them, an ID proof, and a migration or transfer certificate if one was issued. Photos on WhatsApp are enough to start. If something is missing, we tell you what to apply for and from where."
+      "text": "Start with what you already have: mark sheets for every semester you completed, the syllabus for those subjects if your college gave you one, an ID proof, and a migration or transfer certificate if it was issued. Photos on WhatsApp are enough to begin, and nobody needs to post originals at this stage. If something is missing, we tell you which office to apply to and what to ask for, because a missing mark sheet is the most common reason a transfer stalls.",
+      "provide": [
+        "Mark sheets or a consolidated grade sheet for every semester you completed",
+        "Syllabus copies for the subjects you passed, if your college provides them",
+        "Aadhaar, passport or another government photo ID",
+        "Migration or transfer certificate, if one was issued to you",
+        "Any backlog or supplementary exam records you have"
+      ],
+      "time": "Same day, if your mark sheets are with you. Weeks if one is missing, because the application has to go to your old college."
     },
     {
       "tag": "We do",
       "title": "Record evaluation",
-      "text": "We go through what you have actually completed: which subjects, which semesters, how many backlogs or arrears, whether your earlier institution was recognised, and whether your records are complete. If you studied under KTU or another university, we read your record against the scheme you were admitted under, not the current one. This is where we find the problems early instead of three months in."
+      "text": "We read your record the way a university will: which subjects you passed and with what marks, which semesters that adds up to, how many backlogs are still open, whether your earlier institution was recognised, and whether anything in the file is missing. If you studied under KTU or another university, we read your record against the scheme you were admitted under, not the current one. You get a plain answer on what is likely to move and what is not, before you pay anyone anything.",
+      "provide": [],
+      "time": "The first reading comes with the first call. Anything that needs a document from your old college waits on that college."
     },
     {
       "tag": "We do",
       "title": "Credit mapping",
-      "text": "Your passed subjects are compared with the receiving university's syllabus, subject by subject. Where the content and credits line up, the subject is accepted. Where they do not, it has to be done again. You get a clear picture of which is which before you commit."
+      "text": "Your passed subjects are placed against the receiving university's syllabus, subject by subject: what the paper covered, how many credits it carried, and whether the new programme teaches the same ground at the same depth. Where it lines up, the subject is accepted. Where it does not, it has to be done again. This is the step that decides which semester you can join, so it is worth spending an extra week here rather than having the university reject a subject later.",
+      "provide": [
+        "Syllabus copies, if you have them. They make the mapping faster and more accurate."
+      ],
+      "time": "Days rather than months once the documents are in. The slow part is usually a syllabus copy that has to be requested from your old college."
     },
     {
       "tag": "University",
       "title": "The university decides",
-      "text": "The university confirms how many credits it will accept and which semester you can join. This is the approval step, and the decision is theirs alone. We put the strongest case forward with your documents, but we cannot make the call and neither can any other consultant."
+      "text": "The university confirms how many credits it will accept and which semester it will admit you to. That decision is theirs alone: we put the strongest case forward with your documents, but we cannot make the call, and neither can any other consultant who says they can. Ask for the decision in writing, with the subjects listed, so you know exactly what you are agreeing to.",
+      "provide": [],
+      "time": "Set by the university's own admission calendar. Some answer within days, others only in their admission window."
     },
     {
       "tag": "We do",
       "title": "Admission and seat confirmation",
-      "text": "Application, document verification, admission formalities and seat reservation at the university. We handle the back and forth and keep you updated on what is pending from your side."
+      "text": "Application, document verification, admission formalities and seat confirmation at the university. We handle the back and forth and tell you what is pending from your side, so you are not the person chasing four different offices. The university's own application charges are paid to the university, not to us.",
+      "provide": [
+        "Originals for verification, when the university asks for them"
+      ],
+      "time": "Tracks the university's admission window rather than a fixed number of days."
     },
     {
       "tag": "You",
       "title": "Complete the remaining subjects",
-      "text": "You finish what is left of the programme. Failed subjects are generally written offline at the university, and universities do not currently allow online examinations for B.Tech credit transfer programmes. Depending on the university, some of the remaining coursework can be done in regular, distance or online mode."
+      "text": "You finish what is left of the programme. Failed subjects are generally written offline at the university, and universities do not currently allow online examinations for B.Tech credit transfer programmes. Depending on the university, some of the remaining coursework can be done in regular, distance or online mode. Plan these semesters around your work, because this is the part that takes the longest.",
+      "provide": [],
+      "time": "One semester at a time. This is the longest stretch of the whole process, and it is yours."
     },
     {
       "tag": "University",
       "title": "Degree awarded",
-      "text": "Once every requirement is met, the university issues the degree. We stay available until that point, including for the paperwork around the final semester and the backlog exams."
+      "text": "Once every requirement is met, the university issues the degree in its own name, the same degree it gives any other student of that programme. We stay available until that point, including for the paperwork around the final semester and the backlog exams.",
+      "provide": [],
+      "time": "Follows the university's result and convocation cycle."
     }
   ],
   "timeline": {
@@ -82,5 +106,29 @@
     "text": "Send your mark sheets on WhatsApp. We will come back with what is likely to transfer and which universities fit your record.",
     "whatsapp_button": "WhatsApp us",
     "call_button": "Call 97445 87777"
+  },
+  "approvals": {
+    "heading": "Approvals and recognitions",
+    "intro": "The approvals in a credit transfer belong to the university that admits you, not to us. Here is what that means in practice, and what to check before you pay anyone.",
+    "points": [
+      {
+        "title": "The degree is the university's",
+        "text": "Your degree is awarded by the receiving university, in its own name. That university's recognition is what matters, because it is the name on your certificate and the name an employer, a government application or an admissions office will check."
+      },
+      {
+        "title": "What recognition means",
+        "text": "Universities in India are recognised by the University Grants Commission (UGC). Technical and engineering programmes are approved by the All India Council for Technical Education (AICTE). Both bodies publish their own lists, and those lists are the only place worth checking."
+      },
+      {
+        "title": "Check it yourself, by name",
+        "text": "Ask for the university's full name and the exact programme, then look both up on the UGC and AICTE websites. Do this with us as well: we will tell you which university we are proposing, and you should check it before you pay anything."
+      },
+      {
+        "title": "What we are not",
+        "text": "We are not a university, not a college and not an accreditation body. We do not award degrees and we cannot approve a programme. Nothing on this site is a claim that this business is approved, accredited or partnered with any university or government body."
+      }
+    ],
+    "note": "<strong>A credit transfer is not a shortcut around eligibility either.</strong> The receiving university still decides which credits it accepts, which semester you enter and what you have to clear, and it can refuse any of it.",
+    "links": "Check the university yourself: <a href=\"https://www.ugc.gov.in/\" target=\"_blank\" rel=\"noopener\">University Grants Commission</a> and <a href=\"https://www.aicte-india.org/\" target=\"_blank\" rel=\"noopener\">All India Council for Technical Education</a>."
   }
 }

@@ -19,6 +19,11 @@
           <span class="step__tag">{{ this.tag }}</span>
           <h3>{{ this.title }}</h3>
           <p>{{ this.text }}</p>
+          {{#if this.provide}}<ul class="checklist step__provide">
+            {{#each this.provide}}<li>{{ this }}</li>
+            {{/each}}
+          </ul>{{/if}}
+          {{#if this.time}}<p class="step__time"><strong>How long:</strong> {{ this.time }}</p>{{/if}}
         </li>
         {{/each}}
       </ol>
@@ -38,7 +43,25 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="approvals">
+    <div class="wrap wrap--narrow">
+      <div class="section__head">
+        <h2>{{ content.approvals.heading }}</h2>
+        <p>{{ content.approvals.intro }}</p>
+      </div>
+      <div class="grid grid--2">
+        {{#each content.approvals.points}}<div class="card">
+          <h3>{{ this.title }}</h3>
+          <p>{{ this.text }}</p>
+        </div>
+        {{/each}}
+      </div>
+      <div class="callout mt-24">{{{ content.approvals.note }}}</div>
+      <p class="mt-24">{{{ content.approvals.links }}}</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
     <div class="wrap wrap--narrow">
       <div class="section__head">
         <h2>{{ content.risks.heading }}</h2>

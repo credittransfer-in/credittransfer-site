@@ -1514,3 +1514,9 @@ textarea:focus-visible {
   font-size: .95rem;
   color: var(--muted);
 }
+
+/* process steps: what the student provides, and how long each step takes */
+.step__provide { margin: 14px 0 0; }
+.step__provide li { font-size: .95rem; }
+.step__time { margin: 12px 0 0; font-size: .9rem; color: var(--muted); }
+.step__time strong { color: var(--body); font-weight: 600; }
