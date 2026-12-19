@@ -1,0 +1,9 @@
+# Cloudflare Pages response headers.
+#
+# Assets were served with "max-age=14400", so a browser that had fetched
+# app.js kept running the old copy for up to four hours after a deploy - long
+# enough to look like a broken site. Revalidate instead: the ETag makes the
+# check cheap, and a change reaches the visitor on the next page load.
+
+/assets/*
+  Cache-Control: public, max-age=0, must-revalidate
