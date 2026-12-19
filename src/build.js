@@ -72,8 +72,61 @@ function inlineCss() {
   return INLINE_CSS;
 }
 
+/* --------------------------------------------------------- owner shortcut */
+
+/* Double-click (or double-tap) the brand mark to open the content manager at
+   /admin/. The handler travels inside the page rather than in app.js: app.js is
+   served with a four-hour max-age, so a browser that fetched it before the
+   shortcut existed kept the old copy and the shortcut silently did nothing.
+   Inline, it arrives with the HTML, which is always revalidated. Idempotent. */
+
+const ADMIN_SHORTCUT = [
+  "<script>",
+  "/* Owner shortcut: double-click or double-tap the brand mark opens /admin/.",
+  "   Inline so a cached app.js can never leave it out. */",
+  "(function () {",
+  "  var ADMIN = '/admin/', WAIT = 400;",
+  "  function wire(el, homeOnSingle) {",
+  "    if (!el) return;",
+  "    var t = null;",
+  "    el.style.touchAction = 'manipulation';",
+  "    el.addEventListener('click', function (e) {",
+  "      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;",
+  "      if (t) {",
+  "        clearTimeout(t); t = null;",
+  "        e.preventDefault();",
+  "        window.location.href = ADMIN;",
+  "        return;",
+  "      }",
+  "      if (homeOnSingle) {",
+  "        e.preventDefault();",
+  "        t = setTimeout(function () {",
+  "          t = null;",
+  "          window.location.href = el.getAttribute('href') || '/';" ,
+  "        }, WAIT);",
+  "      } else {",
+  "        t = setTimeout(function () { t = null; }, WAIT);",
+  "      }",
+  "    });",
+  "    el.addEventListener('keydown', function (e) {",
+  "      if (e.key !== 'Enter' && e.key !== ' ') return;",
+  "      if (t) { clearTimeout(t); t = null; }",
+  "    });",
+  "  }",
+  "  wire(document.querySelector('.site-header .brand'), true);",
+  "  wire(document.querySelector('.site-footer .footer-brand'), false);",
+  "})();",
+  "</script>"
+].join("\n");
+
+function adminShortcut(html) {
+  if (html.indexOf("var ADMIN = '/admin/', WAIT = 400;") !== -1) return html;
+  if (html.indexOf("</body>") === -1) return html;
+  return html.replace("</body>", ADMIN_SHORTCUT + "\n</body>");
+}
+
 function firstPaint(html) {
-  return html
+  return adminShortcut(html)
     .replace(/<link[^>]*href="[^"]*styles\.css"[^>]*>/g, "<style>" + inlineCss() + "</style>")
     .replace(/<svg (?![^>]*\swidth=)/g, '<svg width="24" height="24" ');
 }
