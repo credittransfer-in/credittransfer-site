@@ -239,5 +239,32 @@
         "answer": "<p>യൂണിവേഴ്സിറ്റി, പ്രോഗ്രാം, ബാക്കിയുള്ള വിഷയങ്ങൾ എന്നിവയെ ആശ്രയിച്ചിരിക്കും. തീരുമാനിക്കുന്നതിന് മുൻപ് മുഴുവൻ ഫീസ് വിവരവും ഞങ്ങൾ വിശദീകരിക്കും.</p>"
       }
     ]
+  },
+  "recognitions": {
+    "heading": "Approvals and recognition",
+    "intro": "The approvals in a credit transfer belong to the university that admits you, not to us. These are the four things worth checking yourself, before you pay anyone.",
+    "cards": [
+      {
+        "icon": "shieldStrong",
+        "title": "UGC-recognised universities",
+        "text": "The degree is issued by a university the University Grants Commission recognises. Ask for its name, and check it on the UGC list."
+      },
+      {
+        "icon": "doc",
+        "title": "Approvals belong to the university",
+        "text": "Credit acceptance, admission and the degree are the receiving university's decisions. We do not award degrees and cannot approve a programme."
+      },
+      {
+        "icon": "layers",
+        "title": "12+ universities",
+        "text": "We guide students into programmes at 12+ universities, and we name the one we propose before you pay anything."
+      },
+      {
+        "icon": "transferStrong",
+        "title": "AICTE lists, checked by you",
+        "text": "Engineering programmes are approved by the All India Council for Technical Education. Their list, and the university's own, are the only ones that count."
+      }
+    ],
+    "note": "Nothing on this site is a claim that this business is approved, accredited or partnered with any university or government body. <a href=\"how-credit-transfer-works.html#approvals\">How to check a university</a> before you pay anyone."
   }
 }
