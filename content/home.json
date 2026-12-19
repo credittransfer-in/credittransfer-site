@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "B.Tech Credit Transfer in Kerala | University Credit Transfer",
-    "description": "Failed B.Tech papers, backlogs or a break in the middle? Credit transfer carries the subjects you already passed into another university.",
+    "description": "B.Tech credit transfer in Kerala for students who failed a year, discontinued a degree or carry backlogs. We map your passed subjects and guide the admission.",
     "og_title": "B.Tech Credit Transfer in Kerala",
     "og_description": "Carry the subjects you already passed into another university and continue your B.Tech from where you stopped.",
     "og_type": "website"
@@ -10,7 +10,7 @@
     "eyebrow": "B.Tech · Degree · Diploma credit transfer",
     "title": "Stopped your B.Tech halfway? Finish the degree",
     "title_highlight": "without starting over.",
-    "lead": "Credit transfer carries the subjects you have already passed into another university's programme, so you join at the right semester instead of going back to first year. We guide students across Kerala through the paperwork, the credit mapping and the admission.",
+    "lead": "Credit transfer carries the subjects you have already passed into another university's programme, so you join at the right semester instead of going back to first year. We guide students across Kerala, in Kochi, Calicut and beyond, through the paperwork, the credit mapping and the admission.",
     "primary_button": "Message on WhatsApp",
     "secondary_button": "Check if I qualify",
     "note": "The receiving university decides which credits it accepts.",
@@ -35,7 +35,7 @@
   ],
   "what": {
     "heading": "What credit transfer actually means",
-    "intro": "Academic credit transfer lets you move the credits you earned at one institution to another. Instead of repeating semesters you already cleared, you carry them forward and complete only what is left.",
+    "intro": "Academic credit transfer, also called credit mapping or a transfer from one university to another, lets you move the credits you earned at one institution to another. Instead of repeating semesters you already cleared, you carry them forward and complete only what is left.",
     "cards": [
       {
         "title": "How it works in practice",
@@ -43,40 +43,40 @@
       },
       {
         "title": "Why students use it",
-        "text": "Most people who come to us stopped for a reason that had nothing to do with ability: backlogs, money, a job, a family situation, a college that lost its approvals, or a move to another city. Credit transfer keeps the years they already put in from being wasted."
+        "text": "Most people who come to us stopped for a reason that had nothing to do with ability: failed papers, backlogs, money, a job, a family situation, a college that lost its approvals, or a move to another city. Credit transfer keeps the years they already put in from being wasted."
       }
     ],
     "note_title": "What it is not.",
     "note": "Credit transfer is not an automatic pass, and no one can promise that a university will accept every subject. The receiving university decides what it accepts, which semester you join, and what you still have to clear. Our job is to put your record in front of the right university and tell you honestly what it will and will not take."
   },
   "who": {
-    "heading": "Who credit transfer is for",
+    "heading": "Who B.Tech credit transfer is for",
     "intro": "If any of these sounds like your situation, a credit transfer is worth a conversation.",
     "cards": [
       {
         "icon": "doc",
         "title": "You left B.Tech partway",
-        "text": "One, two or three years done and then a break. You want to continue, not restart."
+        "text": "One, two or three years done and then a break, whether it lasted a semester or several years. You want to continue, not restart."
       },
       {
         "icon": "layers",
         "title": "Backlogs are holding you back",
-        "text": "Subjects you still have to clear before the degree can be awarded. We tell you how they are handled."
+        "text": "Failed papers, arrears or backlogs you still have to clear before the degree can be awarded. We tell you how they are handled after a transfer, and which of them have to be written again."
       },
       {
         "icon": "pin",
         "title": "You moved city or state",
-        "text": "Your college is far away or no longer practical. Continue somewhere closer to where you live now."
+        "text": "Your college is far away or no longer practical. Continue somewhere closer to where you live now, in Kerala or outside it."
       },
       {
         "icon": "star",
         "title": "Your college had approval issues",
-        "text": "Programme closed, affiliation withdrawn or recognition in doubt. Your credits may still be usable elsewhere."
+        "text": "Programme closed, affiliation withdrawn or recognition in doubt. Your completed subjects may still be usable at another university."
       },
       {
         "icon": "transfer",
         "title": "You want a different branch",
-        "text": "Moving from one engineering branch to another, or from diploma to a degree pathway."
+        "text": "Moving from one engineering branch to another, or from a diploma into a degree pathway. Tell us what you finished and we will say which route fits your record."
       },
       {
         "icon": "clock",
@@ -95,7 +95,7 @@
       },
       {
         "title": "Shortlist the right university",
-        "text": "Not every university takes every credit profile. We match your subjects, branch and situation to institutions that accept transfers."
+        "text": "Not every university takes every credit profile, and there is no fixed list that holds from one year to the next. We match your subjects, branch and situation to universities that currently accept transfers."
       },
       {
         "title": "Handle the paperwork",
@@ -108,7 +108,7 @@
     ]
   },
   "faq": {
-    "heading": "Common questions about credit transfer",
+    "heading": "Common questions about B.Tech credit transfer",
     "items": [
       {
         "open": true,
@@ -117,18 +117,58 @@
       },
       {
         "open": false,
+        "question": "Is B.Tech credit transfer valid? Is it legal?",
+        "answer": "<p>Credit transfer is a normal academic process: a university accepts the credits you earned elsewhere and lets you continue there. What makes a transfer valid is the receiving university. It has to be a recognised university, and it issues your degree, not us and not any agency. Be careful with anyone offering a degree with no classes, no exams, or no recognised university behind it. Ask which university will issue your degree, then check that university yourself.</p>"
+      },
+      {
+        "open": false,
+        "question": "I failed a year. Can I transfer the subjects I failed?",
+        "answer": "<p>Failed papers are not credits, so they cannot transfer as passed subjects. What moves are the subjects you cleared. The failed ones you write again, and for B.Tech these are generally written offline at the university. That is why the first thing we look at is which papers you actually passed and with what marks.</p>"
+      },
+      {
+        "open": false,
+        "question": "I discontinued B.Tech years ago. Can I still continue?",
+        "answer": "<p>Often yes, but it depends on your records rather than on how long the gap is. What matters is whether your old college or university was recognised, whether your mark sheets are still available, and whether a university today will map those subjects. A long gap does not disqualify you by itself; missing records are the harder problem. Send what you have and we will tell you where you stand.</p>"
+      },
+      {
+        "open": false,
+        "question": "Can I transfer from one college to another in B.Tech?",
+        "answer": "<p>It depends on whether you are staying inside the same university or moving out of it. A college change within one university is usually an internal transfer that the university decides. Moving to a different university is credit transfer, which is what we handle. Tell us your college and university and we will say which of the two you are dealing with.</p>"
+      },
+      {
+        "open": false,
+        "question": "Does KTU allow credit transfer?",
+        "answer": "<p>Anything involving a KTU college is decided under KTU's own regulations, and those change with the scheme and the year you were admitted. We check the rule that applies to your branch and semester now, instead of quoting something from an older batch. If you are at a KTU college and want to move to another university, send your mark sheets and we will tell you what the current position allows.</p>"
+      },
+      {
+        "open": false,
         "question": "Will all my subjects be accepted?",
         "answer": "<p>Not necessarily. Subjects are accepted where the syllabus and credits match what the receiving university teaches. Mismatched subjects usually have to be done again. We tell you what is likely to transfer before you commit to anything.</p>"
       },
       {
         "open": false,
-        "question": "Can I clear my backlogs online?",
-        "answer": "<p>For B.Tech credit transfer, failed subjects generally have to be written offline at the university. Universities do not currently allow online examinations for these programmes. Anyone telling you otherwise is worth double-checking.</p>"
+        "question": "Which semester will I join?",
+        "answer": "<p>That depends on how many credits the university accepts. A student who completed two years may join the third year, while a different record may land elsewhere. The university confirms the semester at admission.</p>"
       },
       {
         "open": false,
-        "question": "Which semester will I join?",
-        "answer": "<p>That depends on how many credits the university accepts. A student who completed two years may join the third year, while a different record may land elsewhere. The university confirms the semester at admission.</p>"
+        "question": "How many backlogs can I have?",
+        "answer": "<p>There is no single number. Each university sets its own limit on pending papers, and some will not take a record with too many. That limit is one of the first things we check, because it decides whether a university is worth applying to at all.</p>"
+      },
+      {
+        "open": false,
+        "question": "Is there a list of universities that accept credit transfer in Kerala?",
+        "answer": "<p>No list stays true for long. Universities change their transfer rules, and one that accepted a batch last year may not this year. What decides your case is the university's recognition, your branch, and how closely your syllabus matches theirs. We check the current position for the universities that fit your record, instead of working from a list on a website.</p>"
+      },
+      {
+        "open": false,
+        "question": "Is credit transfer possible in Kerala University?",
+        "answer": "<p>Every university sets its own rules for transfers, and they change from year to year. Kerala University is no different: whether a transfer is possible depends on the programme, the semester you want to enter, and the record you bring. We check the current rule for the university you are aiming at before advising you.</p>"
+      },
+      {
+        "open": false,
+        "question": "Can I clear my backlogs online?",
+        "answer": "<p>For B.Tech credit transfer, failed subjects generally have to be written offline at the university. Universities do not currently allow online examinations for these programmes. Anyone telling you otherwise is worth double-checking.</p>"
       },
       {
         "open": false,
@@ -138,7 +178,12 @@
       {
         "open": false,
         "question": "What does it cost?",
-        "answer": "<p>Fees depend on the university, the programme and the number of subjects you have to complete. Ask us on call or WhatsApp and we will explain the fee structure for your case in full before you decide.</p>"
+        "answer": "<p>What you pay has three parts: the receiving university's tuition for the semesters you join, that university's application and document charges, and our guidance charge. The first two are set by the university, not by us, and they differ from one to another. Ask us on call or WhatsApp and we will explain the full structure for your case before you decide anything.</p>"
+      },
+      {
+        "open": false,
+        "question": "Do I need an agency for this?",
+        "answer": "<p>You can apply to a university yourself. What most students need help with is the part before the application: reading the record, matching subjects to a syllabus, and knowing which university will take the profile. That is the work we do, and you can call and ask before deciding whether you want us involved at all. Students come to us from across Kerala, including Kochi and Calicut.</p>"
       }
     ]
   },
@@ -181,5 +226,23 @@
     "message_placeholder": "Backlogs, year you stopped, questions",
     "submit_label": "Send on WhatsApp",
     "note": "This opens WhatsApp with your details already written, and you send it from your own number. Nothing is stored on this website."
+  },
+  "malayalam": {
+    "heading": "മലയാളത്തിൽ ചോദ്യങ്ങൾ",
+    "intro": "ഇംഗ്ലീഷിൽ വായിക്കാൻ ബുദ്ധിമുട്ടുണ്ടെങ്കിൽ, ഏറ്റവും പതിവായ മൂന്ന് ചോദ്യങ്ങൾ ഇവിടെ.",
+    "items": [
+      {
+        "question": "ബി.ടെക് ക്രെഡിറ്റ് ട്രാൻസ്ഫർ എന്താണ്?",
+        "answer": "<p>ഒരു യൂണിവേഴ്സിറ്റിയിൽ പഠിച്ച് പാസായ വിഷയങ്ങൾ മറ്റൊരു യൂണിവേഴ്സിറ്റിയിലെ പ്രോഗ്രാമിലേക്ക് കൈമാറ്റം ചെയ്യുന്നതിനെയാണ് ക്രെഡിറ്റ് ട്രാൻസ്ഫർ എന്ന് പറയുന്നത്. ഒന്നാം വർഷം മുതൽ വീണ്ടും തുടങ്ങേണ്ടി വരില്ല; പാസായ വിഷയങ്ങൾ കണക്കിലെടുത്ത് അനുയോജ്യമായ സെമസ്റ്ററിൽ ചേരാം.</p>"
+      },
+      {
+        "question": "ബി.ടെക് പാതിവഴിയിൽ നിർത്തിയതാണ്. തുടരാനാകുമോ?",
+        "answer": "<p>സാധ്യമാണോ എന്ന് നിങ്ങളുടെ മാർക്ക്ലിസ്റ്റും സിലബസും നോക്കിയാലേ പറയാനാകൂ. പഴയ കോളേജ് അംഗീകൃതമാണോ, എത്ര വിഷയങ്ങൾ പാസായി, രേഖകൾ കൈവശം ഉണ്ടോ എന്നതാണ് പ്രധാനം. വർഷങ്ങളുടെ ഇടവേള ഉണ്ടെങ്കിൽ അത് മാത്രം തടസ്സമല്ല.</p>"
+      },
+      {
+        "question": "ഫീസ് എത്രയാണ്?",
+        "answer": "<p>യൂണിവേഴ്സിറ്റി, പ്രോഗ്രാം, ബാക്കിയുള്ള വിഷയങ്ങൾ എന്നിവയെ ആശ്രയിച്ചിരിക്കും. തീരുമാനിക്കുന്നതിന് മുൻപ് മുഴുവൻ ഫീസ് വിവരവും ഞങ്ങൾ വിശദീകരിക്കും.</p>"
+      }
+    ]
   }
 }

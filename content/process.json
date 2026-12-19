@@ -1,15 +1,15 @@
 {
   "meta": {
-    "title": "How B.Tech Credit Transfer Works, Step by Step | University Credit Transfer",
-    "description": "How B.Tech credit transfer works in Kerala, step by step: documents, record evaluation, credit mapping, university approval, admission and the subjects left to clear.",
+    "title": "How B.Tech Credit Transfer Works, Step by Step | Kerala",
+    "description": "How B.Tech credit transfer works in Kerala, step by step: documents, credit mapping, the university's decision, admission and the subjects left to finish.",
     "og_title": "How B.Tech Credit Transfer Works, Step by Step",
-    "og_description": "Documents, record evaluation, credit mapping, university approval, admission and the subjects left to clear.",
+    "og_description": "Documents, credit mapping, the university's decision, admission and the subjects left to finish.",
     "og_type": "article"
   },
   "hero": {
     "eyebrow": "The process",
     "title": "How a credit transfer runs, start to finish",
-    "lead": "Seven steps from your first message to the degree. Steps 1 and 6 are yours. The rest is work we do with the university, and you can ask where things stand at any point."
+    "lead": "Seven steps from your first message to the degree, whether you studied under KTU or another university. Steps 1 and 6 are yours. The rest is work we do with the university, and you can ask where things stand at any point."
   },
   "steps": [
     {
@@ -20,7 +20,7 @@
     {
       "tag": "We do",
       "title": "Record evaluation",
-      "text": "We go through what you have actually completed: which subjects, which semesters, how many backlogs, whether your earlier institution was recognised, and whether your records are complete. This is where we find the problems early instead of three months in."
+      "text": "We go through what you have actually completed: which subjects, which semesters, how many backlogs or arrears, whether your earlier institution was recognised, and whether your records are complete. If you studied under KTU or another university, we read your record against the scheme you were admitted under, not the current one. This is where we find the problems early instead of three months in."
     },
     {
       "tag": "We do",
@@ -30,7 +30,7 @@
     {
       "tag": "University",
       "title": "The university decides",
-      "text": "The university confirms how many credits it will accept and which semester you can join. This decision is theirs alone. We put the strongest case forward with your documents, but we cannot make the call and neither can any other consultant."
+      "text": "The university confirms how many credits it will accept and which semester you can join. This is the approval step, and the decision is theirs alone. We put the strongest case forward with your documents, but we cannot make the call and neither can any other consultant."
     },
     {
       "tag": "We do",
@@ -51,7 +51,7 @@
   "timeline": {
     "heading": "How long it takes",
     "intro": "There is no single answer, and anyone who gives you one before seeing your mark sheets is guessing.",
-    "body": "Three things set the timeline: how many credits the university accepts, which semester you join, and how many subjects you still have to clear. A student joining the third year with no backlogs and a student joining the second year with four backlogs are not on the same schedule. Once your documents are checked, we give you the realistic version for your case.",
+    "body": "Three things set the timeline: how many credits the university accepts, which semester you join, and how many subjects you still have to clear. A student joining the third year with no backlogs and a student joining the second year with four backlogs are not on the same schedule. A gap of several years does not change the steps; it only changes how long the old records take to trace. Once your documents are checked, we give you the realistic version for your case.",
     "note_title": "Be careful with promises.",
     "note": "A fixed completion date given before your documents are seen is not a plan. Ask any consultant to show you, in writing, which subjects they expect to transfer and which semester the university is likely to allow."
   },

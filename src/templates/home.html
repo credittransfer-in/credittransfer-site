@@ -108,6 +108,18 @@
         </details>
         {{/each}}
       </div>
+
+      <div class="ml-block">
+        <h3>{{ content.malayalam.heading }}</h3>
+        <p>{{ content.malayalam.intro }}</p>
+        <div class="faq" lang="ml">
+          {{#each content.malayalam.items}}<details>
+            <summary>{{ this.question }}</summary>
+            <div>{{{ this.answer }}}</div>
+          </details>
+          {{/each}}
+        </div>
+      </div>
     </div>
   </section>
 

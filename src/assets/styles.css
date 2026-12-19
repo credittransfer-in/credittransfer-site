@@ -993,3 +993,12 @@ html { scroll-padding-top: 76px; }
   background-color: rgba(255, 255, 255, .16);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.4l2.2 2.2 4.6-4.8' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
+
+/* Malayalam block under the FAQ: system Malayalam fonts, roomier lines. */
+.ml-block { margin-top: 34px; }
+.ml-block h3 { font-size: 1.12rem; margin-bottom: 6px; }
+.ml-block > p { color: var(--muted); font-size: .95rem; margin-bottom: 10px; }
+[lang="ml"] { font-family: system-ui, "Noto Sans Malayalam", "Nirmala UI", "AnjaliOldLipi", sans-serif; }
+[lang="ml"] summary { line-height: 1.9; letter-spacing: 0; }
+[lang="ml"] details > div { line-height: 1.95; }
+.ml-block > p { line-height: 1.9; }
