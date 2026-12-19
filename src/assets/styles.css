@@ -1653,16 +1653,31 @@ html.js .reveal.is-in {
 /* ---------- small screens ---------- */
 
 @media (max-width: 719px) {
-  .hero { padding-top: 30px; padding-bottom: 38px; }
+  /* The card is the first action on the page, so on a phone it has to be in
+     the first screen. The lead is clamped to three lines here; the full
+     paragraph sits further down under "What B.Tech credit transfer actually
+     means", so nothing is lost. */
+  .hero { padding-top: 22px; padding-bottom: 22px; }
+  .hero .eyebrow { margin-bottom: 12px; }
   .hero h1 { font-size: clamp(2.05rem, 8.6vw, 2.6rem); }
-  .hero__lead { margin-bottom: 24px; font-size: .99rem; line-height: 1.62; }
-  .hero__note { margin-top: 16px; }
-  .hero__inner { gap: 26px; }
+  .hero__lead {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 18px;
+    font-size: .99rem;
+    line-height: 1.6;
+  }
+  .hero__note { margin-top: 10px; }
+  .hero__inner { gap: 18px; }
+
+  /* Clear the fixed Call / WhatsApp bar at the end of every page. */
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 
 @media (max-width: 419px) {
   .btn-row .btn { width: 100%; }
-  .hero { padding-top: 36px; }
   .form-card--hero { padding: 22px 20px; }
   .card { padding: 22px; }
 }
