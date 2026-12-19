@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "B.Tech Credit Transfer in Kerala | University Credit Transfer",
-    "description": "Failed B.Tech papers, backlogs or a break in the middle? Credit transfer carries the subjects you already passed into another university. Calicut and Kochi.",
+    "description": "Failed B.Tech papers, backlogs or a break in the middle? Credit transfer carries the subjects you already passed into another university.",
     "og_title": "B.Tech Credit Transfer in Kerala",
     "og_description": "Carry the subjects you already passed into another university and continue your B.Tech from where you stopped.",
     "og_type": "website"
@@ -13,7 +13,7 @@
     "lead": "Credit transfer carries the subjects you have already passed into another university's programme, so you join at the right semester instead of going back to first year. We guide students across Kerala through the paperwork, the credit mapping and the admission.",
     "primary_button": "Message on WhatsApp",
     "secondary_button": "Check if I qualify",
-    "note": "Calicut and Kochi · The receiving university decides which credits it accepts.",
+    "note": "The receiving university decides which credits it accepts.",
     "steps_title": "The process at a glance",
     "steps": [
       "You send your mark sheets, syllabus and ID proof",
@@ -27,10 +27,6 @@
     {
       "icon": "shieldStrong",
       "text": "Guidance from evaluation to admission"
-    },
-    {
-      "icon": "pinStrong",
-      "text": "Offices in Calicut and Kochi"
     },
     {
       "icon": "transferStrong",

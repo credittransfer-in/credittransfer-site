@@ -39,13 +39,13 @@
               <span style="display:block;font-size:.84rem;color:var(--muted)">{{ content.rows.email_hint }}</span>
             </div>
           </li>{{/if}}
-          <li>
+          {{#if content.rows.offices_text}}<li>
             {{ icon "pin" }}
             <div>
               <span class="label">{{ content.rows.offices_label }}</span>
               {{ content.rows.offices_text }}
             </div>
-          </li>
+          </li>{{/if}}
         </ul>
 
         {{#each site.offices}}<div class="office">

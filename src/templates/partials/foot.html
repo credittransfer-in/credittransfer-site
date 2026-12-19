@@ -25,7 +25,7 @@
         <ul>
           <li><a href="tel:{{ site.phone.tel }}">{{ site.phone.display }}</a></li>
           {{#if site.email}}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{{/if}}
-          <li>{{ site.locations_line }}</li>
+          {{#if site.locations_line}}<li>{{ site.locations_line }}</li>{{/if}}
         </ul>
       </div>
     </div>

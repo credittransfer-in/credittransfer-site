@@ -35,8 +35,8 @@ auth:
 media_folder: "src/assets"
 public_folder: "assets"
 
-site_url: https://credittransfer.pages.dev
-display_url: https://credittransfer.pages.dev
+site_url: https://universitycredittransfer.in
+display_url: https://universitycredittransfer.in
 
 collections:
   # ---------------------------------------------------------------- settings
