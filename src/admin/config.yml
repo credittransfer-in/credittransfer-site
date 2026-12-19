@@ -33,7 +33,7 @@ auth:
 
 # Uploaded images land in the repository here and are served from /assets/uploads.
 media_folder: "src/assets"
-public_folder: "/assets"
+public_folder: "assets"
 
 site_url: https://credittransfer.pages.dev
 display_url: https://credittransfer.pages.dev
@@ -50,7 +50,7 @@ collections:
         file: content/site.json
         fields:
           - { name: name, label: Site name, widget: string }
-          - { name: logo, label: Logo (leave empty to use the built-in mark), widget: image, required: false, hint: "Square image, at least 96x96. The current file is /assets/logo.png. Clear this field to fall back to the built-in mark." }
+          - { name: logo, label: Logo (leave empty to use the built-in mark), widget: image, required: false, hint: "Square image, at least 96x96. The current file is assets/logo.png. Clear this field to fall back to the built-in mark." }
           - name: phone
             label: Phone
             widget: object

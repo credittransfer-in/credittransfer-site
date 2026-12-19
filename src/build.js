@@ -335,6 +335,9 @@ function main() {
 
   copyDir(ASSET_DIR, path.join(OUT_DIR, "assets"));
   copyDir(path.join(ROOT, "src", "admin"), path.join(OUT_DIR, "admin"));
+  // The CMS lives at /admin/, so a relative image path in a content file resolves
+  // against /admin/. Keep a copy of the assets there so previews load.
+  copyDir(ASSET_DIR, path.join(OUT_DIR, "admin", "assets"));
   console.log("copied assets");
 }
 
