@@ -61,14 +61,13 @@
     </div>
   </section>
 
-  <section class="section section--alt">
-
   <section class="section section--alt" id="enquiry">
     <div class="wrap wrap--narrow">
       {{> form }}
     </div>
   </section>
 
+  <section class="section">
     <div class="wrap wrap--narrow">
       <div class="section__head">
         <h2>{{ content.risks.heading }}</h2>
@@ -89,7 +88,10 @@
       <h2>{{ content.cta.heading }}</h2>
       <p>{{ content.cta.text }}</p>
       <div class="btn-row">
-        <a class="btn btn--onDark" href="https://wa.me/{{ site.phone.whatsapp }}?text={{ encode site.whatsapp_message }}" target="_blank" rel="noopener">{{ content.cta.whatsapp_button }}</a>
+        <a class="btn btn--wa" href="https://wa.me/{{ site.phone.whatsapp }}?text={{ encode site.whatsapp_message }}" target="_blank" rel="noopener">
+          {{ icon "whatsapp" }}
+          {{ content.cta.whatsapp_button }}
+        </a>
         <a class="btn btn--onDark" href="tel:{{ site.phone.tel }}">{{ content.cta.call_button }}</a>
       </div>
     </div>
