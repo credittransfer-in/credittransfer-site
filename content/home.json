@@ -117,8 +117,13 @@
       },
       {
         "open": false,
-        "question": "Is B.Tech credit transfer valid? Is it legal?",
-        "answer": "<p>Credit transfer is a normal academic process: a university accepts the credits you earned elsewhere and lets you continue there. What makes a transfer valid is the receiving university. It has to be a recognised university, and it issues your degree, not us and not any agency. Be careful with anyone offering a degree with no classes, no exams, or no recognised university behind it. Ask which university will issue your degree, then check that university yourself.</p>"
+        "question": "Is B.Tech credit transfer legal?",
+        "answer": "<p>Yes. Credit transfer is a recognised academic process, not a workaround: a recognised university can accept credits earned at another institution, under its own regulations, and that is what makes a transfer valid. What is not legal, and not worth the risk, is a degree sold with no recognised university behind it, no classes and no exams, or a backdated certificate. Ask which university will issue your degree, then check that university yourself.</p>"
+      },
+      {
+        "open": false,
+        "question": "Is a credit transfer degree valid?",
+        "answer": "<p>The degree is the receiving university's own degree, issued to you once you finish its requirements, so it is exactly as valid as that university is. It is not a shortcut around eligibility: the university still decides which credits it accepts, which semester you enter, and what you have to clear, and it can refuse any of it. Two things are worth checking before you pay anyone: the university's recognition, and the mode of study it records on your documents, because employers and higher-study admissions look at both. Ask for both in writing.</p>"
       },
       {
         "open": false,
