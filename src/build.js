@@ -334,6 +334,11 @@ function main() {
   fs.writeFileSync(path.join(OUT_DIR, "robots.txt"), "User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: https://universitycredittransfer.in/sitemap.xml\n");
 
   copyDir(ASSET_DIR, path.join(OUT_DIR, "assets"));
+  // A real 404 page: Cloudflare Pages serves it with a 404 status, so unknown
+  // paths stop returning the home page as a 200 (soft 404).
+  const STATIC_DIR = path.join(ROOT, "src", "static");
+  if (fs.existsSync(STATIC_DIR)) copyDir(STATIC_DIR, OUT_DIR);
+  fs.copyFileSync(path.join(ASSET_DIR, "favicon.ico"), path.join(OUT_DIR, "favicon.ico"));
   copyDir(path.join(ROOT, "src", "admin"), path.join(OUT_DIR, "admin"));
   // The CMS lives at /admin/, so a relative image path in a content file resolves
   // against /admin/. Keep a copy of the assets there so previews load.
