@@ -18,7 +18,6 @@
 
 const fs = require("fs");
 const path = require("path");
-const crypto = require("crypto");
 
 const ROOT = path.resolve(__dirname, "..");
 const CONTENT_DIR = path.join(ROOT, "content");
@@ -126,35 +125,23 @@ function adminShortcut(html) {
   return html.replace("</body>", ADMIN_SHORTCUT + "\n</body>");
 }
 
-/* ------------------------------------------------------------ asset versions */
-
-/* The zone in front of the site instructs browsers to cache assets for four
-   hours, so a changed app.js could keep running from a visitor's cache long
-   after a deploy - once for four hours, and it looked like a broken site.
-   Stamping each script's URL with a hash of its own bytes gives a changed file
-   a new URL, so it is fetched at once, while an unchanged one stays cached. */
-
-const HASHES = {};
-
-function assetHash(file) {
-  if (!HASHES[file]) {
-    HASHES[file] = crypto.createHash("sha256")
-      .update(fs.readFileSync(path.join(ASSET_DIR, file)))
-      .digest("hex").slice(0, 10);
-  }
-  return HASHES[file];
-}
-
-function versionAssets(html) {
-  return html.replace(/src="assets\/([A-Za-z0-9_.-]+\.js)"/g, function (whole, file) {
-    return 'src="assets/' + file + "?v=" + assetHash(file) + '"';
+// Cloudflare Pages serves extensionless URLs and 308-redirects *.html, so every
+// internal link is written without the extension. One pass here keeps the
+// templates, the content files and the hand-written 404 in step.
+function stripHtmlExt(html) {
+  return html.replace(/href="([^"]*)"/g, function (match, url) {
+    if (/^(?:[a-z][a-z0-9+.-]*:|#)/i.test(url)) return match;
+    if (url === "index.html" || url === "/index.html") return 'href="/"';
+    const hit = url.match(/^\/?([^"#]+)\.html(#[^"]*)?$/);
+    if (!hit) return match;
+    return 'href="/' + hit[1] + (hit[2] || "") + '"';
   });
 }
 
 function firstPaint(html) {
-  return versionAssets(adminShortcut(html))
+  return stripHtmlExt(adminShortcut(html)
     .replace(/<link[^>]*href="[^"]*styles\.css"[^>]*>/g, "<style>" + inlineCss() + "</style>")
-    .replace(/<svg (?![^>]*\swidth=)/g, '<svg width="24" height="24" ');
+    .replace(/<svg (?![^>]*\swidth=)/g, '<svg width="24" height="24" '));
 }
 
 /* ------------------------------------------------------------- helpers */
@@ -393,7 +380,7 @@ function buildSchema(site, content, page) {
 function sitemap(pages) {
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
   const urls = pages.map((page) => {
-    const loc = "https://universitycredittransfer.in/" + (page.file === "index.html" ? "" : page.file);
+    const loc = "https://universitycredittransfer.in/" + (page.file === "index.html" ? "" : page.file.replace(/\.html$/, ""));
     return "  <url>\n" +
       "    <loc>" + loc + "</loc>\n" +
       "    <lastmod>" + today + "</lastmod>\n" +
@@ -430,7 +417,7 @@ function main() {
       page: {
         nav: page.nav,
         file: page.file,
-        path: page.file === "index.html" ? "/" : "/" + page.file,
+        path: page.file === "index.html" ? "/" : "/" + page.file.replace(/\.html$/, ""),
         isHome: page.nav === "home",
         isProcess: page.nav === "process",
         isEligibility: page.nav === "eligibility",
