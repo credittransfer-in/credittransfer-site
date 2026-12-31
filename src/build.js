@@ -151,16 +151,16 @@ function versionAssets(html) {
   });
 }
 
-// Cloudflare Pages serves extensionless URLs and 308-redirects *.html, so every
-// internal link is written without the extension. One pass here keeps the
-// templates, the content files and the hand-written 404 in step.
+// Cloudflare Pages serves every page from its own directory, so internal links
+// carry a trailing slash and *.html links are folded to it. One pass here keeps
+// the templates, the content files and the hand-written 404 in step.
 function stripHtmlExt(html) {
   return html.replace(/href="([^"]*)"/g, function (match, url) {
     if (/^(?:[a-z][a-z0-9+.-]*:|#)/i.test(url)) return match;
     if (url === "index.html" || url === "/index.html") return 'href="/"';
     const hit = url.match(/^\/?([^"#]+)\.html(#[^"]*)?$/);
     if (!hit) return match;
-    return 'href="/' + hit[1] + (hit[2] || "") + '"';
+    return 'href="/' + hit[1] + "/" + (hit[2] || "") + '"';
   });
 }
 
@@ -403,15 +403,95 @@ function buildSchema(site, content, page) {
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
-function sitemap(pages) {
+/* ------------------------------------------- pages the templates do not cover */
+
+/* The approved pre-build site in site/ still carries pages the templates do not
+   generate: the blog index and its posts, the credit-transfer hub and the six
+   district pages. The build carries them through unchanged so publishing never
+   takes a live URL down, and puts their assets under /legacy/assets/ so the two
+   designs' app.js and site.css cannot overwrite each other. */
+const LEGACY_DIR = path.join(ROOT, "site");
+const LEGACY_ASSET_DIR = path.join(OUT_DIR, "legacy", "assets");
+
+/* Pages the templates own. The legacy copy of each one is skipped, so the new
+   build stays the version that is served. */
+const GENERATED_PATHS = [
+  "index.html",
+  "404.html",
+  "admin/index.html",
+  "how-credit-transfer-works/index.html",
+  "credit-transfer-eligibility/index.html",
+  "enquire/index.html"
+];
+
+function walkFiles(dir, base, exts, out) {
+  out = out || [];
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    const rel = base ? base + "/" + entry.name : entry.name;
+    if (entry.isDirectory()) walkFiles(full, rel, exts, out);
+    else if (exts.some(function (ext) { return entry.name.endsWith(ext); })) out.push(rel);
+  }
+  return out;
+}
+
+function legacyPages() {
+  return walkFiles(LEGACY_DIR, "", [".html"], []).filter(function (rel) {
+    return GENERATED_PATHS.indexOf(rel) === -1;
+  });
+}
+
+function namespaceAssets(text) {
+  return text
+    .split('"/assets/').join('"/legacy/assets/')
+    .split("'/assets/").join("'/legacy/assets/")
+    .split("(/assets/").join("(/legacy/assets/")
+    .split("../assets/").join("/legacy/assets/");
+}
+
+function copyLegacy() {
+  const pages = legacyPages();
+  if (!pages.length) return pages;
+
+  const legacyAssets = path.join(LEGACY_DIR, "assets");
+  if (fs.existsSync(legacyAssets)) {
+    copyDir(legacyAssets, LEGACY_ASSET_DIR);
+    for (const rel of walkFiles(LEGACY_ASSET_DIR, "", [".css", ".js"], [])) {
+      const file = path.join(LEGACY_ASSET_DIR, rel);
+      const source = fs.readFileSync(file, "utf8");
+      const patched = namespaceAssets(source);
+      if (patched !== source) fs.writeFileSync(file, patched);
+    }
+  }
+
+  for (const rel of pages) {
+    const source = fs.readFileSync(path.join(LEGACY_DIR, rel), "utf8");
+    const dest = path.join(OUT_DIR, rel);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, namespaceAssets(source));
+  }
+  return pages;
+}
+
+function sitemap(pages, legacy) {
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-  const urls = pages.map((page) => {
-    const loc = "https://universitycredittransfer.in/" + (page.file === "index.html" ? "" : page.file.replace(/\.html$/, ""));
+  const entries = pages.map(function (page) {
+    return {
+      path: page.file === "index.html" ? "" : page.file.replace(/\.html$/, "") + "/",
+      changefreq: page.nav === "home" ? "weekly" : "monthly",
+      priority: page.priority
+    };
+  }).concat((legacy || []).map(function (rel) {
+    return { path: rel.replace(/index\.html$/, ""), changefreq: "monthly", priority: "0.5" };
+  }));
+  const urls = entries.map((entry) => {
+    const loc = "https://universitycredittransfer.in/" + entry.path;
     return "  <url>\n" +
       "    <loc>" + loc + "</loc>\n" +
       "    <lastmod>" + today + "</lastmod>\n" +
-      "    <changefreq>" + (page.nav === "home" ? "weekly" : "monthly") + "</changefreq>\n" +
-      "    <priority>" + page.priority + "</priority>\n" +
+      "    <changefreq>" + entry.changefreq + "</changefreq>\n" +
+      "    <priority>" + entry.priority + "</priority>\n" +
       "  </url>";
   }).join("\n");
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "\n</urlset>\n";
@@ -443,7 +523,7 @@ function main() {
       page: {
         nav: page.nav,
         file: page.file,
-        path: page.file === "index.html" ? "/" : "/" + page.file.replace(/\.html$/, ""),
+        path: page.file === "index.html" ? "/" : "/" + page.file.replace(/\.html$/, "") + "/",
         isHome: page.nav === "home",
         isProcess: page.nav === "process",
         isEligibility: page.nav === "eligibility",
@@ -453,11 +533,19 @@ function main() {
     };
     ctx.schema = JSON.stringify(buildSchema(site, content, page), null, 2);
     const html = render(template, ctx);
-    fs.writeFileSync(path.join(OUT_DIR, page.file), firstPaint(html));
-    console.log("built", page.file, (html.length / 1024).toFixed(1) + " KB");
+    // Each page is written as its own directory index, so the site keeps the
+    // trailing-slash URLs it has always had.
+    const rel = page.file === "index.html" ? "index.html" : page.file.replace(/\.html$/, "") + "/index.html";
+    const dest = path.join(OUT_DIR, rel);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, firstPaint(html));
+    console.log("built", rel, (html.length / 1024).toFixed(1) + " KB");
   }
 
-  fs.writeFileSync(path.join(OUT_DIR, "sitemap.xml"), sitemap(pages));
+  const legacy = copyLegacy();
+  console.log("carried", legacy.length, "legacy pages");
+
+  fs.writeFileSync(path.join(OUT_DIR, "sitemap.xml"), sitemap(pages, legacy));
   fs.writeFileSync(path.join(OUT_DIR, "robots.txt"), "User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: https://universitycredittransfer.in/sitemap.xml\n");
 
   copyDir(ASSET_DIR, path.join(OUT_DIR, "assets"));
