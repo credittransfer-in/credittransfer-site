@@ -546,7 +546,9 @@ function main() {
   console.log("carried", legacy.length, "legacy pages");
 
   fs.writeFileSync(path.join(OUT_DIR, "sitemap.xml"), sitemap(pages, legacy));
-  fs.writeFileSync(path.join(OUT_DIR, "robots.txt"), "User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: https://universitycredittransfer.in/sitemap.xml\n");
+  // Serve the same robots.txt the live site serves: site/ is the real publish
+  // directory, and keeping a second hand-written copy here is how the two drift.
+  fs.writeFileSync(path.join(OUT_DIR, "robots.txt"), fs.readFileSync(path.join(LEGACY_DIR, "robots.txt"), "utf8"));
 
   copyDir(ASSET_DIR, path.join(OUT_DIR, "assets"));
   // A real 404 page: Cloudflare Pages serves it with a 404 status, so unknown
