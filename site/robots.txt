@@ -2,7 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /cdn-cgi/
-Disallow: /cdn-cgi/
 
 # AI answer engines and search crawlers are welcome on the public pages.
 User-agent: GPTBot
