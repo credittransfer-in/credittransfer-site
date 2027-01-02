@@ -49,7 +49,7 @@
    same WhatsApp number, so a lead is never lost if the endpoint is unreachable. */
 (function () {
   var KEY = "uct_pop_v1";
-  var DELAY = 6000;
+  var DELAY = 5000;
   var WHATSAPP = "919744587777";
   var ENDPOINT = "/api/enquiry";
   var started = Date.now();
