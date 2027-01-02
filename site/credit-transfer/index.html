@@ -372,6 +372,89 @@
     </div>
   </section>
 
+  <section class="section section--alt" id="eligibility-check">
+    <div class="wrap wrap--narrow">
+      <div class="form-card">
+        <h2 class="mt-0">Check your credit transfer eligibility</h2>
+        <p class="form-card__intro">The check is free, and one call is usually enough to know where you stand.</p>
+<form id="enquiry-form" novalidate>
+    <input type="text" name="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <input type="hidden" name="t" id="form-started" value="">
+    <div class="field">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" autocomplete="name" placeholder="Your full name">
+      <p class="field__error">Please enter your name.</p>
+    </div>
+    <div class="field">
+      <label for="phone">Mobile Number</label>
+      <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="numeric" placeholder="10-digit mobile number">
+      <p class="field__error">Please enter a 10-digit mobile number.</p>
+    </div>
+    <div class="field">
+      <label for="email">Email Address <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+      <p class="field__error">Please check the email address.</p>
+    </div>
+    <div class="field">
+      <label for="branch">Engineering/ others</label>
+      <select id="branch" name="branch">
+        <option>Computer Science</option>
+        <option>Electronics and Communication</option>
+        <option>Electrical and Electronics</option>
+        <option>Mechanical</option>
+        <option>Civil</option>
+        <option>Information Technology</option>
+        <option>Artificial Intelligence / Data Science</option>
+        <option>Engineering / others</option>
+        <option>Other programs</option>
+        
+      </select>
+      <p class="field__error">Please choose your branch.</p>
+    </div>
+    <div class="field" id="branch-other-field" hidden>
+      <label for="branch-other">Your branch <span style="font-weight:400;color:var(--muted)">(please specify)</span></label>
+      <input type="text" id="branch-other" name="branch_other" placeholder="e.g. Automobile Engineering">
+      <p class="field__error">Please enter your branch.</p>
+    </div>
+    <div class="field">
+      <label for="university">Previous University</label>
+      <input type="text" id="university" name="university" placeholder="e.g. KTU">
+      <p class="field__error">Please enter your previous university.</p>
+    </div>
+    <div class="field">
+      <label for="year">Completion Year</label>
+      <select id="year" name="year">
+        <option>2026</option>
+        <option>2025</option>
+        <option>2024</option>
+        <option>2023</option>
+        <option>2022</option>
+        <option>2021</option>
+        <option>2020</option>
+        <option>2019</option>
+        <option>2018</option>
+        <option>2017</option>
+        <option>2016</option>
+        <option>2015</option>
+        <option>Earlier</option>
+        
+      </select>
+      <p class="field__error">Please choose your completion year.</p>
+    </div>
+    <button type="submit" class="btn btn--block">Submit enquiry</button>
+    <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+    <div class="form-done" id="form-done" hidden>
+      <h3>We have your details</h3>
+      <p>We have your details and will call you on this number.</p>
+      <p><a class="btn btn--wa" id="wa-open" href="#" target="_blank" rel="noopener">Open WhatsApp</a></p>
+      <p class="form-note">Prefer to talk now? Call <a href="tel:+919744587777">97445 87777</a>.</p>
+    </div>
+    <p class="form-note">Your details go to our team only and are not shared with anyone else.</p>
+  </form>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="questions">
     <div class="wrap">
       <div class="section__head">
