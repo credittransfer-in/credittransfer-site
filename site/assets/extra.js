@@ -146,7 +146,7 @@
             '<label class="ucpop__field"><span>Full name</span><input name="name" type="text" autocomplete="name" placeholder="Your full name"></label>' +
             '<label class="ucpop__field"><span>Mobile number</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number"></label>' +
             '<label class="ucpop__field"><span>Email (optional)</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>' +
-            '<label class="ucpop__field"><span>Engineering branch</span><select name="branch">' + options(BRANCHES) + "</select></label>" +
+            '<label class="ucpop__field"><span>Engineering and others</span><select name="branch">' + options(BRANCHES) + "</select></label>" +
             '<label class="ucpop__field ucpop__field--full" id="ucpop-other" hidden><span>Your branch</span><input name="branch_other" type="text" placeholder="e.g. Automobile Engineering"></label>' +
             '<label class="ucpop__field"><span>Previous university</span><input name="university" type="text" placeholder="e.g. KTU"></label>' +
             '<label class="ucpop__field"><span>Completion year</span><select name="year">' + options(YEARS) + "</select></label>" +
