@@ -1,11 +1,14 @@
 (function () {
+  function isOther(v) { return v === "Engineering / others" || v === "Other programs"; }
   var sel = document.getElementById("branch");
   var wrap = document.getElementById("branch-other-field");
   if (sel && wrap) {
     var other = document.getElementById("branch-other");
+    var lbl = wrap.querySelector("label");
     var sync = function (focus) {
-      var on = sel.value === "Engineering / others";
+      var on = isOther(sel.value);
       wrap.hidden = !on;
+      if (lbl && lbl.firstChild) lbl.firstChild.nodeValue = (sel.value === "Other programs" ? "Which program? " : "Your branch ");
       if (!other) return;
       if (on) { if (focus) other.focus({ preventScroll: true }); }
       else { other.value = ""; }
@@ -57,7 +60,8 @@
   if (path.indexOf("/admin/") === 0 || path.indexOf("/enquire/") === 0) return;
 
   var BRANCHES = ["Computer Science", "Electronics and Communication", "Electrical and Electronics",
-    "Mechanical", "Civil", "Information Technology", "Artificial Intelligence / Data Science", "Engineering / others"];
+    "Mechanical", "Civil", "Information Technology", "Artificial Intelligence / Data Science", "Engineering / others", "Other programs"];
+  function isOther(v) { return v === "Engineering / others" || v === "Other programs"; }
   var YEARS = [];
   for (var y = 2026; y >= 2015; y--) YEARS.push(String(y));
 
@@ -168,8 +172,10 @@
     });
     form.elements["branch"].addEventListener("change", function () {
       var other = document.getElementById("ucpop-other");
-      var on = this.value === "Engineering / others";
+      var on = isOther(this.value);
       other.hidden = !on;
+      var lbl = other.querySelector("span");
+      if (lbl) lbl.textContent = (this.value === "Other programs" ? "Which program?" : "Your branch");
       if (on) form.elements["branch_other"].focus({ preventScroll: true });
     });
     form.addEventListener("submit", send);
@@ -227,8 +233,8 @@
 
   function details() {
     var branch = form.elements["branch"].value;
-    if (branch === "Engineering / others" && form.elements["branch_other"].value.trim()) {
-      branch = "Engineering / others: " + form.elements["branch_other"].value.trim();
+    if (isOther(branch) && form.elements["branch_other"].value.trim()) {
+      branch = branch + ": " + form.elements["branch_other"].value.trim();
     }
     return {
       name: form.elements["name"].value.trim(),
@@ -260,7 +266,7 @@
     if (!indianMobile(form.elements["phone"].value)) { bad("phone", true); ok = false; first = first || "phone"; }
     if (form.elements["email"].value.trim() && !validEmail(form.elements["email"].value.trim())) { bad("email", true); ok = false; first = first || "email"; }
     if (!form.elements["branch"].value) { bad("branch", true); ok = false; first = first || "branch"; }
-    if (form.elements["branch"].value === "Engineering / others" && !form.elements["branch_other"].value.trim()) { bad("branch_other", true); ok = false; first = first || "branch_other"; }
+    if (isOther(form.elements["branch"].value) && !form.elements["branch_other"].value.trim()) { bad("branch_other", true); ok = false; first = first || "branch_other"; }
     if (!form.elements["university"].value.trim()) { bad("university", true); ok = false; first = first || "university"; }
     if (!ok) {
       status.textContent = "Please check the highlighted fields.";
