@@ -98,20 +98,18 @@
     ".ucpop__submit{margin-top:12px;width:100%;height:48px;border:0;border-radius:12px;background:var(--blue);",
     "color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 16px 30px -14px rgba(26,79,208,.75)}",
     ".ucpop__submit[disabled]{opacity:.65;cursor:default}",
-    ".ucpop__fine{margin:8px 0 0;font-size:11.5px;line-height:1.4;color:var(--muted);text-align:center}",
     "@media (max-width:560px){.ucpop{padding:12px 12px 92px}.ucpop__card{padding:18px}",
     ".ucpop__grid{grid-template-columns:1fr}.ucpop__title{font-size:20px}}",
     /* Short screens (small phones, landscape): tighten so the button stays in view. */
     "@media (max-height:700px){.ucpop{padding:10px 12px 88px}.ucpop__card{padding:16px}",
     ".ucpop__title{font-size:18px;margin-bottom:4px}.ucpop__sub{font-size:12.5px;margin-bottom:10px}",
     ".ucpop__grid{gap:8px}.ucpop__field>span{margin-bottom:4px}",
-    ".ucpop__field input,.ucpop__field select{height:38px}",
-    ".ucpop__submit{height:44px;margin-top:10px}.ucpop__fine{margin-top:6px}}",
+    ".ucpop__field input,.ucpop__field select{height:38px}}",
     /* Very short screens: trim once more so nothing important sits below the fold. */
     "@media (max-height:660px){.ucpop{padding:8px 10px 84px}.ucpop__card{padding:12px}",
     ".ucpop__title{font-size:17px}.ucpop__sub{font-size:12px;margin-bottom:8px}",
     ".ucpop__grid{gap:6px}.ucpop__field input,.ucpop__field select{height:36px}",
-    ".ucpop__submit{height:42px}.ucpop__fine{font-size:11px}}"
+    ".ucpop__submit{height:42px}}"
   ].join("");
 
   function el(tag, attrs, html) {
@@ -137,8 +135,8 @@
       '<div class="ucpop__bd" data-close></div>' +
       '<div class="ucpop__card" role="dialog" aria-modal="true" aria-labelledby="ucpop-title">' +
         '<button type="button" class="ucpop__x" data-close aria-label="Close">\u00d7</button>' +
-        '<h2 class="ucpop__title" id="ucpop-title">\u0d2c\u0d3f.\u0d1f\u0d46\u0d15\u0d4d \u0d15\u0d4d\u0d30\u0d46\u0d21\u0d3f\u0d31\u0d4d\u0d31\u0d4d \u0d1f\u0d4d\u0d30\u0d3e\u0d7b\u0d38\u0d4d\u0d2b\u0d7c: \u0d12\u0d30\u0d41 \u0d1a\u0d4b\u0d26\u0d4d\u0d2f\u0d2e\u0d41\u0d23\u0d4d\u0d1f\u0d4b?</h2>' +
-        '<p class="ucpop__sub">\u0d28\u0d3f\u0d19\u0d4d\u0d19\u0d33\u0d41\u0d1f\u0d46 \u0d35\u0d3f\u0d35\u0d30\u0d19\u0d4d\u0d19\u0d33\u0d4d \u0d24\u0d30\u0d42, \u0d1e\u0d19\u0d4d\u0d19\u0d33\u0d4d \u0d24\u0d3f\u0d30\u0d3f\u0d15\u0d46 \u0d35\u0d3f\u0d33\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d02.</p>' +
+        '<h2 class="ucpop__title" id="ucpop-title">Start Your Journey</h2>' +
+        '<p class="ucpop__sub">Fill out the form below and our academic advisors will get back to you shortly.</p>' +
         '<form class="ucpop__form" novalidate>' +
           '<input class="ucpop__hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
           '<div class="ucpop__grid">' +
@@ -151,8 +149,7 @@
             '<label class="ucpop__field"><span>Completion year</span><select name="year">' + options(YEARS) + "</select></label>" +
           "</div>" +
           '<p class="ucpop__status" role="status" aria-live="polite"></p>' +
-          '<button type="submit" class="ucpop__submit">Send message</button>' +
-          '<p class="ucpop__fine">\u0d28\u0d3f\u0d19\u0d4d\u0d19\u0d33\u0d41\u0d1f\u0d46 \u0d35\u0d3f\u0d35\u0d30\u0d19\u0d4d\u0d19\u0d33\u0d4d \u0d1e\u0d19\u0d4d\u0d19\u0d33\u0d41\u0d1f\u0d46 \u0d1f\u0d40\u0d2e\u0d3f\u0d28\u0d4d \u0d2e\u0d3e\u0d24\u0d4d\u0d30\u0d02.</p>' +
+          '<button type="submit" class="ucpop__submit">Send Message</button>' +
         "</form>" +
       "</div>";
     document.body.appendChild(root);
@@ -269,7 +266,7 @@
       })
       .catch(function () {
         submit.disabled = false;
-        submit.textContent = "Send message";
+        submit.textContent = "Send Message";
         status.innerHTML = "Could not send. Please try again, or " +
           '<a href="' + whatsappUrl(d) + '" target="_blank" rel="noopener">send the same details on WhatsApp</a>.';
       });
