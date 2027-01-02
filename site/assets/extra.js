@@ -57,7 +57,11 @@
   var started = Date.now();
   var path = location.pathname;
 
-  if (path.indexOf("/admin/") === 0 || path.indexOf("/enquire/") === 0) return;
+  /* The credit transfer comparison page carries its own inline eligibility form,
+     so the pop-up is suppressed there to avoid covering it. District pages
+     under /credit-transfer/<district>/ are not affected. */
+  if (path.indexOf("/admin/") === 0 || path.indexOf("/enquire/") === 0 ||
+      path === "/credit-transfer/" || path === "/credit-transfer/index.html") return;
 
   var BRANCHES = ["Computer Science", "Electronics and Communication", "Electrical and Electronics",
     "Mechanical", "Civil", "Information Technology", "Artificial Intelligence / Data Science", "Engineering / others", "Other programs"];
