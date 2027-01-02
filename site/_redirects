@@ -1,0 +1,15 @@
+# Cloudflare Pages redirects.
+#
+# The first build of this site (19-22 December 2026) served .html URLs. Google
+# indexed them and still crawls them: Search Console reports four 404s, three of
+# them these pages. A 301 keeps whatever link value they hold on the URL that
+# replaced them, instead of answering a crawler with "not found".
+
+/credit-transfer-eligibility.html   /credit-transfer-eligibility/   301
+/how-credit-transfer-works.html     /how-credit-transfer-works/     301
+/enquire.html                       /enquire/                       301
+/contact.html                       /enquire/                       301
+/home.html                          /                               301
+/index.html                         /                               301
+/credit-transfer.html               /credit-transfer/               301
+/blog.html                          /blog/                          301
