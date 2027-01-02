@@ -4,7 +4,7 @@
   if (sel && wrap) {
     var other = document.getElementById("branch-other");
     var sync = function (focus) {
-      var on = sel.value === "Other";
+      var on = sel.value === "Engineering / others";
       wrap.hidden = !on;
       if (!other) return;
       if (on) { if (focus) other.focus({ preventScroll: true }); }
@@ -59,7 +59,7 @@
   try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
 
   var BRANCHES = ["Computer Science", "Electronics and Communication", "Electrical and Electronics",
-    "Mechanical", "Civil", "Information Technology", "Artificial Intelligence / Data Science", "Other"];
+    "Mechanical", "Civil", "Information Technology", "Artificial Intelligence / Data Science", "Engineering / others"];
   var YEARS = [];
   for (var y = 2026; y >= 2015; y--) YEARS.push(String(y));
 
@@ -170,7 +170,7 @@
     });
     form.elements["branch"].addEventListener("change", function () {
       var other = document.getElementById("ucpop-other");
-      var on = this.value === "Other";
+      var on = this.value === "Engineering / others";
       other.hidden = !on;
       if (on) form.elements["branch_other"].focus({ preventScroll: true });
     });
@@ -230,8 +230,8 @@
 
   function details() {
     var branch = form.elements["branch"].value;
-    if (branch === "Other" && form.elements["branch_other"].value.trim()) {
-      branch = "Other: " + form.elements["branch_other"].value.trim();
+    if (branch === "Engineering / others" && form.elements["branch_other"].value.trim()) {
+      branch = "Engineering / others: " + form.elements["branch_other"].value.trim();
     }
     return {
       name: form.elements["name"].value.trim(),
@@ -263,7 +263,7 @@
     if (!indianMobile(form.elements["phone"].value)) { bad("phone", true); ok = false; first = first || "phone"; }
     if (form.elements["email"].value.trim() && !validEmail(form.elements["email"].value.trim())) { bad("email", true); ok = false; first = first || "email"; }
     if (!form.elements["branch"].value) { bad("branch", true); ok = false; first = first || "branch"; }
-    if (form.elements["branch"].value === "Other" && !form.elements["branch_other"].value.trim()) { bad("branch_other", true); ok = false; first = first || "branch_other"; }
+    if (form.elements["branch"].value === "Engineering / others" && !form.elements["branch_other"].value.trim()) { bad("branch_other", true); ok = false; first = first || "branch_other"; }
     if (!form.elements["university"].value.trim()) { bad("university", true); ok = false; first = first || "university"; }
     if (!ok) {
       status.textContent = "Please check the highlighted fields.";

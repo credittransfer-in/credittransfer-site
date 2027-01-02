@@ -54,7 +54,7 @@
       name: form.elements["name"].value.trim(),
       phone: indianMobile(form.elements["phone"].value) || form.elements["phone"].value.trim(),
       email: form.elements["email"].value.trim(),
-      branch: (form.elements["branch"].value === "Other" && form.elements["branch_other"] && form.elements["branch_other"].value.trim()) ? ("Other: " + form.elements["branch_other"].value.trim()) : form.elements["branch"].value,
+      branch: (form.elements["branch"].value === "Engineering / others" && form.elements["branch_other"] && form.elements["branch_other"].value.trim()) ? ("Engineering / others: " + form.elements["branch_other"].value.trim()) : form.elements["branch"].value,
       university: form.elements["university"].value.trim(),
       year: form.elements["year"].value
     };
@@ -87,7 +87,7 @@
     if (!indianMobile(phone.value)) { showError(phone); valid = false; }
     if (email.value.trim() && !validEmail(email.value.trim())) { showError(email); valid = false; }
     if (!branch.value) { showError(branch); valid = false; }
-    if (branch.value === "Other" && form.elements["branch_other"] && !form.elements["branch_other"].value.trim()) { showError(form.elements["branch_other"]); valid = false; }
+    if (branch.value === "Engineering / others" && form.elements["branch_other"] && !form.elements["branch_other"].value.trim()) { showError(form.elements["branch_other"]); valid = false; }
     if (!university.value.trim()) { showError(university); valid = false; }
     if (!year.value) { showError(year); valid = false; }
 
