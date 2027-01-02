@@ -42,13 +42,12 @@
   nums.forEach(function (n) { io.observe(n); });
 })();
 
-/* Enquiry pop-up. One per session, about six seconds after the page opens.
+/* Enquiry pop-up. Every page load, five seconds after the page opens.
    Everything lives here: no external library, no new markup in the pages, and
    the styles are injected with the script so the two can never go out of step.
    It posts to the same /api/enquiry the page form uses, and hands off to the
    same WhatsApp number, so a lead is never lost if the endpoint is unreachable. */
 (function () {
-  var KEY = "uct_pop_v1";
   var DELAY = 5000;
   var WHATSAPP = "919744587777";
   var ENDPOINT = "/api/enquiry";
@@ -56,7 +55,6 @@
   var path = location.pathname;
 
   if (path.indexOf("/admin/") === 0 || path.indexOf("/enquire/") === 0) return;
-  try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
 
   var BRANCHES = ["Computer Science", "Electronics and Communication", "Electrical and Electronics",
     "Mechanical", "Civil", "Information Technology", "Artificial Intelligence / Data Science", "Engineering / others"];
@@ -204,7 +202,6 @@
     var first = form.elements["name"];
     var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
     if (first && !coarse) first.focus({ preventScroll: true });
-    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
   }
 
   function close() {
